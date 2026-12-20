@@ -15,14 +15,15 @@ header .sp{flex:1}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
 .btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}
 main{flex:1;display:flex;min-height:0}
-aside{width:260px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:10px}
+aside{width:280px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:10px}
 .st{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 4px 6px}
-.lesson{padding:8px 10px;border-radius:8px;font-size:14px;cursor:pointer;display:flex;justify-content:space-between}
+.lesson{padding:8px 10px;border-radius:8px;font-size:14px;cursor:pointer}
 .lesson:hover{background:#f0f0f2}
 .lesson.active{background:var(--soft);color:var(--accent);font-weight:600}
-.lesson small{color:var(--muted);font-weight:400}
+.lesson small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:3px}
+.words{font-size:11px;color:var(--accent);margin-top:3px}
 .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;overflow:auto}
-.card{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 22px;text-align:center}
+.card{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 22px;text-align:center;cursor:pointer;user-select:none}
 .lab{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
 .eo{font-size:32px;font-weight:600;line-height:1.5;min-height:48px}
 .eo .new{color:var(--accent);font-weight:700}
@@ -59,17 +60,16 @@ aside{width:260px;background:var(--panel);border-right:1px solid var(--line);ove
 </aside>
 <section class="stage">
 <div class="prog"><div id="fill"></div></div>
-<div class="card">
+<div class="card" id="card">
 <div class="lab" id="lab">Lesson 1 · 1 / 25</div>
-<div class="eo" id="eo">Bonan matenon.</div>
+<div class="eo" id="eo">estas</div>
 <div class="en hidden" id="en"></div>
 <div class="en hidden" id="word" style="font-size:15px;color:var(--muted)"></div>
-<div class="hint" id="hint">Tap Reveal for translation.</div>
+<div class="hint" id="hint">Tap card to reveal.</div>
 </div>
 <div class="row">
 <button class="btn" id="prev">← Prev</button>
 <button class="btn p" id="play">▶ Play</button>
-<button class="btn" id="rev">Reveal</button>
 <button class="btn" id="next">Next →</button>
 </div>
 <div class="speed">
@@ -88,58 +88,71 @@ aside{width:260px;background:var(--panel);border-right:1px solid var(--line);ove
 </section>
 </main>
 <script>
-const GLUE=new Set("la kaj aŭ de en al mi vi li ŝi ĝi ni ili estas estos estis ne jes tre ĉi tio ĉu por kun sur sub antaŭ post sed do nun hodiaŭ bone".split(" "));
 const LESSONS=[
-{title:"Lesson 1",newWords:["akvo","pano","bona","manĝi","trinki"],sentences:[
-["Ĝi estas akvo.","It is water.","akvo"],["Ĝi estas pano.","It is bread.","pano"],
-["Akvo estas bona.","Water is good.","bona"],["Pano estas bona.","Bread is good.",null],
-["Mi trinkas akvon.","I drink water.","trinki"],["Mi manĝas panon.","I eat bread.","manĝi"],
-["Akvo ankaŭ estas bona.","Water is also good.",null],["Pano ankaŭ estas bona.","Bread is also good.",null],
-["Mi ankaŭ trinkas akvon.","I also drink water.",null],["Mi ankaŭ manĝas panon.","I also eat bread.",null],
-["La akvo estas bona.","The water is good.",null],["La pano estas bona.","The bread is good.",null],
-["Ĉu akvo estas bona?","Is water good?",null],["Ĉu pano estas bona?","Is bread good?",null],
-["Ĉu vi trinkas akvon?","Do you drink water?",null],["Ĉu vi manĝas panon?","Do you eat bread?",null],
-["Ĝi estas akvo. Ĝi estas bona.","It is water. It is good.",null],["Ĝi estas pano. Ĝi estas bona.","It is bread. It is good.",null],
-["Mi trinkas akvon. Ĝi estas bona.","I drink water. It is good.",null],["Mi manĝas panon. Ĝi estas bona.","I eat bread. It is good.",null],
-["Akvo kaj pano estas bonaj.","Water and bread are good.",null],["Mi trinkas akvon kaj manĝas panon.","I drink water and eat bread.",null],
-["La akvo estas bona, kaj la pano estas bona.","The water is good, and the bread is good.",null],
-["Akvo estas bona. Mi trinkas akvon.","Water is good. I drink water.",null],
-["Pano estas bona. Mi manĝas panon.","Bread is good. I eat bread.",null]]},
+{title:"Lesson 1",newWords:["estas","ĝi","pano","akvo","bona","trinki","manĝi"],sentences:[
+["estas","(is / am / are)","estas"],
+["estas","(is / am / are)",null],
+["ĝi","it","ĝi"],
+["ĝi","it",null],
+["estas","(is / am / are)",null],
+["ĝi","it",null],
+["Ĝi estas pano.","It is bread.","pano"],
+["Ĝi estas pano.","It is bread.",null],
+["Pano estas.","Bread is / there is bread.",null],
+["Ĝi estas pano.","It is bread.",null],
+["Pano.","Bread.",null],
+["Ĝi estas akvo.","It is water.","akvo"],
+["Ĝi estas akvo.","It is water.",null],
+["Akvo.","Water.",null],
+["Ĝi estas akvo.","It is water.",null],
+["Pano estas bona.","Bread is good.","bona"],
+["Akvo estas bona.","Water is good.",null],
+["Pano estas bona.","Bread is good.",null],
+["Akvo estas bona.","Water is good.",null],
+["Mi trinkas akvon.","I drink water.","trinki"],
+["Mi trinkas akvon.","I drink water.",null],
+["Mi manĝas panon.","I eat bread.","manĝi"],
+["Mi manĝas panon.","I eat bread.",null],
+["Mi trinkas akvon kaj manĝas panon.","I drink water and eat bread.",null],
+["Akvo estas bona, kaj pano estas bona.","Water is good, and bread is good.",null]]},
 {title:"Lesson 2",newWords:["domo","libro","granda","malgranda","vidi"],sentences:[
-["Ĝi estas domo.","It is a house.","domo"],["Ĝi estas libro.","It is a book.","libro"],
-["La domo estas granda.","The house is big.","granda"],["La libro estas malgranda.","The book is small.","malgranda"],
-["Mi vidas domon.","I see a house.","vidi"],["Mi vidas libron.","I see a book.",null],
-["La granda domo estas bona.","The big house is good.",null],["La malgranda libro estas bona.","The small book is good.",null],
-["Mi vidas grandan domon.","I see a big house.",null],["Mi vidas malgrandan libron.","I see a small book.",null],
-["Ĉu la domo estas granda?","Is the house big?",null],["Ĉu la libro estas malgranda?","Is the book small?",null],
-["Ĉu vi vidas domon?","Do you see a house?",null],["Ĉu vi vidas libron?","Do you see a book?",null],
+["domo","house","domo"],["domo","house",null],["libro","book","libro"],["libro","book",null],
+["La domo estas granda.","The house is big.","granda"],["La domo estas granda.","The house is big.",null],
+["La libro estas malgranda.","The book is small.","malgranda"],["La libro estas malgranda.","The book is small.",null],
+["Mi vidas domon.","I see a house.","vidi"],["Mi vidas domon.","I see a house.",null],
+["Mi vidas libron.","I see a book.",null],["Mi vidas libron.","I see a book.",null],
+["La granda domo estas bona.","The big house is good.",null],
+["La malgranda libro estas bona.","The small book is good.",null],
+["Mi vidas grandan domon.","I see a big house.",null],
+["Mi vidas malgrandan libron.","I see a small book.",null],
+["Ĉu la domo estas granda?","Is the house big?",null],
+["Ĉu la libro estas malgranda?","Is the book small?",null],
+["Ĉu vi vidas domon?","Do you see a house?",null],
+["Ĉu vi vidas libron?","Do you see a book?",null],
 ["La domo kaj la libro estas bonaj.","The house and the book are good.",null],
 ["Mi vidas domon kaj libron.","I see a house and a book.",null],
-["La granda domo estas bona, kaj la malgranda libro estas bona.","The big house is good, and the small book is good.",null],
-["Mi vidas grandan domon. Ĝi estas bona.","I see a big house. It is good.",null],
-["Mi vidas malgrandan libron. Ĝi estas bona.","I see a small book. It is good.",null],
-["Akvo estas en la domo.","Water is in the house.",null],["Pano estas en la domo.","Bread is in the house.",null],
-["La libro estas en la domo.","The book is in the house.",null],
+["Akvo estas en la domo.","Water is in the house.",null],
+["Pano estas en la domo.","Bread is in the house.",null],
 ["Mi trinkas akvon en la domo.","I drink water in the house.",null],
-["Mi manĝas panon en la domo.","I eat bread in the house.",null],
-["Mi vidas la domon kaj la libron.","I see the house and the book.",null]]},
+["Mi manĝas panon en la domo.","I eat bread in the house.",null]]},
 {title:"Lesson 3",newWords:["homo","amiko","paroli","aŭdi","kompreni"],sentences:[
-["Ĝi estas homo.","It is a person.","homo"],["Ĝi estas amiko.","It is a friend.","amiko"],
-["La homo parolas.","The person speaks.","paroli"],["Mi aŭdas la homon.","I hear the person.","aŭdi"],
-["Mi komprenas.","I understand.","kompreni"],["La amiko parolas.","The friend speaks.",null],
-["Mi aŭdas la amikon.","I hear the friend.",null],["Ĉu vi komprenas?","Do you understand?",null],
-["Ĉu la homo parolas?","Does the person speak?",null],["Ĉu vi aŭdas la homon?","Do you hear the person?",null],
-["La homo estas amiko.","The person is a friend.",null],["La amiko estas homo.","The friend is a person.",null],
-["Mi parolas kun la amiko.","I speak with the friend.",null],["Mi parolas kun la homo.","I speak with the person.",null],
+["homo","person","homo"],["homo","person",null],["amiko","friend","amiko"],["amiko","friend",null],
+["La homo parolas.","The person speaks.","paroli"],["La homo parolas.","The person speaks.",null],
+["Mi aŭdas la homon.","I hear the person.","aŭdi"],["Mi aŭdas la homon.","I hear the person.",null],
+["Mi komprenas.","I understand.","kompreni"],["Mi komprenas.","I understand.",null],
+["La amiko parolas.","The friend speaks.",null],["Mi aŭdas la amikon.","I hear the friend.",null],
+["Ĉu vi komprenas?","Do you understand?",null],["Ĉu la homo parolas?","Does the person speak?",null],
+["Ĉu vi aŭdas la homon?","Do you hear the person?",null],
+["La homo estas amiko.","The person is a friend.",null],
+["La amiko estas homo.","The friend is a person.",null],
+["Mi parolas kun la amiko.","I speak with the friend.",null],
+["Mi parolas kun la homo.","I speak with the person.",null],
 ["La homo parolas, kaj mi aŭdas.","The person speaks, and I hear.",null],
 ["La amiko parolas, kaj mi komprenas.","The friend speaks, and I understand.",null],
-["Mi vidas la homon kaj aŭdas lin.","I see the person and hear him.",null],
-["Mi vidas la amikon kaj parolas kun li.","I see the friend and speak with him.",null],
-["La homo estas en la domo.","The person is in the house.",null],["La amiko estas en la domo.","The friend is in the house.",null],
+["La homo estas en la domo.","The person is in the house.",null],
+["La amiko estas en la domo.","The friend is in the house.",null],
 ["Mi parolas kun la homo en la domo.","I speak with the person in the house.",null],
-["Mi aŭdas la amikon en la domo.","I hear the friend in the house.",null],
-["Ĉu la homo komprenas?","Does the person understand?",null],["Ĉu la amiko komprenas?","Does the friend understand?",null],
-["Mi komprenas la homon kaj la amikon.","I understand the person and the friend.",null]]}
+["Mi aŭdas la amikon en la domo.","I hear the friend in the house.",null]]}
 ];
 const S={li:0,si:0,mode:"reading",speed:1,rev:false,running:false,timer:null};
 const $=id=>document.getElementById(id);
@@ -148,13 +161,13 @@ function loadVoices(){voices=speechSynthesis.getVoices?speechSynthesis.getVoices
 if(window.speechSynthesis){speechSynthesis.onvoiceschanged=loadVoices;loadVoices();}
 function speak(t,s,onEnd){if(!speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="eo";if(eoVoice)u.voice=eoVoice;u.rate=s??S.speed;if(onEnd)u.onend=onEnd;speechSynthesis.speak(u);}
 const cur=()=>LESSONS[S.li].sentences[S.si];
-function renderList(){$("list").innerHTML="";LESSONS.forEach((L,i)=>{const d=document.createElement("div");d.className="lesson"+(i===S.li?" active":"");d.innerHTML=`<span>${L.title}</span><small>${L.sentences.length}</small>`;d.onclick=()=>{S.li=i;S.si=0;S.rev=false;render();};$("list").appendChild(d);});}
+function renderList(){$("list").innerHTML="";LESSONS.forEach((L,i)=>{const d=document.createElement("div");d.className="lesson"+(i===S.li?" active":"");d.innerHTML=`<span>${L.title}</span><small>${L.sentences.length} sentences</small><div class="words">${L.newWords.join(" · ")}</div>`;d.onclick=()=>{S.li=i;S.si=0;S.rev=false;render();};$("list").appendChild(d);});}
 function render(){const L=LESSONS[S.li];const[eo,en,nw]=cur();
 $("pill").textContent=L.title;$("lab").textContent=`${L.title} · ${S.si+1} / ${L.sentences.length}`;
 let html=eo;if(nw){const re=new RegExp("("+nw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\w*)","i");html=eo.replace(re,'<span class="new">$1</span>');}
 $("eo").innerHTML=html;$("en").textContent=en;$("word").textContent=nw?`New word: ${nw}`:"";
 $("en").classList.toggle("hidden",!S.rev);$("word").classList.toggle("hidden",!S.rev||!nw);
-$("hint").style.display=S.rev?"none":"block";$("rev").textContent=S.rev?"Hide":"Reveal";
+$("hint").style.display=S.rev?"none":"block";
 $("eo").style.visibility=(S.mode!=="listening"||S.rev)?"visible":"hidden";
 const total=LESSONS.reduce((n,l)=>n+l.sentences.length,0);let done=0;for(let i=0;i<S.li;i++)done+=LESSONS[i].sentences.length;done+=S.si;
 $("fill").style.width=(done/total*100)+"%";
@@ -165,8 +178,8 @@ function stopLoop(){S.running=false;clearTimeout(S.timer);speechSynthesis&&speec
 function startLoop(){stopLoop();S.running=true;$("loop").style.display="none";$("stop").style.display="";
 const reps=Math.max(1,parseInt($("rc").value)||3),delay=Math.max(0,parseFloat($("rd").value)||1.2);let c=0;
 (function step(){if(!S.running)return;speak(cur()[0],S.speed,()=>{c++;if(c>=reps){c=0;S.timer=setTimeout(()=>{if(!S.running)return;const L=LESSONS[S.li];S.si=(S.si+1)%L.sentences.length;S.rev=false;render();step();},delay*1000);}else S.timer=setTimeout(step,delay*1000);});})();}
-$("play").onclick=()=>speak(cur()[0]);
-$("rev").onclick=()=>{S.rev=!S.rev;render();};
+$("play").onclick=e=>{e.stopPropagation();speak(cur()[0]);};
+$("card").onclick=()=>{S.rev=!S.rev;render();};
 $("next").onclick=next;$("prev").onclick=prev;
 $("loop").onclick=startLoop;$("stop").onclick=stopLoop;
 $("stats").onclick=()=>alert(`Lesson ${S.li+1}/${LESSONS.length} · Sentence ${S.si+1}/${LESSONS[S.li].sentences.length}\nMode: ${S.mode}`);

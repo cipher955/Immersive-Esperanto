@@ -23,20 +23,24 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 .lesson small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:3px}
 .words{font-size:11px;color:var(--accent);margin-top:3px}
 .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:18px;overflow:auto}
-.view{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 22px;text-align:center}
-.lab{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.view{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 22px;text-align:left}
+.lab{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;text-align:left}
 .pair{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.line1{font-size:30px;font-weight:600;line-height:1.4;height:72px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;padding:0 10px;background:var(--panel);overflow:hidden;text-align:center}
+.line1{font-size:24px;font-weight:600;line-height:1.4;height:64px;display:flex;align-items:center;justify-content:flex-start;cursor:pointer;user-select:none;padding:0 14px;background:var(--panel);overflow:hidden;text-align:left}
 .line1:hover{background:#f6f6f8}
 .line1 .new{color:var(--accent);font-weight:700}
 .sep{height:1px;background:var(--line)}
-.line2{font-size:19px;color:#444;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;padding:0 10px;background:#fbfbfc;overflow:hidden;text-align:center}
+.line2{font-size:24px;font-weight:400;color:#444;height:56px;display:flex;align-items:center;justify-content:flex-start;cursor:pointer;user-select:none;padding:0 14px;background:#fbfbfc;overflow:hidden;text-align:left}
 .line2:hover{background:#f0f0f2}
 .off{opacity:0}
 .box{margin-top:14px;background:#f6f6f8;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:#555;text-align:left}
-.box .t{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
-.box b{color:var(--accent);font-weight:600}
 .box.hide{display:none}
+.bubble{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;border-radius:999px;padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.wordrow{display:flex;align-items:center;gap:12px}
+.weo{color:var(--ink);font-weight:700;font-size:16px}
+.vline{width:1px;height:20px;background:var(--line)}
+.wtrans{color:#555;font-size:15px}
+.note-t{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
 .hint{font-size:13px;color:var(--muted);margin-top:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(700px,100%)}
 .speed{font-size:13px;color:var(--muted)}
@@ -49,7 +53,7 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 .rep input{width:56px}
 .prog{width:min(700px,100%);height:4px;background:var(--line);border-radius:999px;overflow:hidden}
 .prog div{height:100%;background:var(--accent);width:0}
-@media(max-width:820px){aside{display:none}aside.open{display:block;position:absolute;z-index:9;top:48px;bottom:0;left:0;width:80%;box-shadow:2px 0 12px rgba(0,0,0,.12)}.line1{font-size:24px;height:64px}.line2{font-size:17px}}
+@media(max-width:820px){aside{display:none}aside.open{display:block;position:absolute;z-index:9;top:48px;bottom:0;left:0;width:80%;box-shadow:2px 0 12px rgba(0,0,0,.12)}.line1{font-size:21px}.line2{font-size:21px}}
 </style>
 </head>
 <body>
@@ -78,8 +82,15 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 <div class="sep"></div>
 <div class="line2" id="line2"></div>
 </div>
-<div class="box hide" id="wordBox"><div class="t">New word</div><div id="wordTxt"></div></div>
-<div class="box hide" id="noteBox"><div class="t">Notes</div><div id="noteTxt"></div></div>
+<div class="box hide" id="wordBox">
+<span class="bubble">New word</span>
+<div class="wordrow">
+<span class="weo" id="wordTxt"></span>
+<span class="vline"></span>
+<span class="wtrans" id="wordEng"></span>
+</div>
+</div>
+<div class="box hide" id="noteBox"><div class="note-t">Notes</div><div id="noteTxt"></div></div>
 </div>
 <div class="hint" id="hint">Tap a line to hide/show it</div>
 <div class="auto">
@@ -108,49 +119,45 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 </section>
 </main>
 <script>
-/* sentence tuple: [esperanto, english, newWord|null, gloss|null, note|null] */
+/* tuple: [esperanto, english, newWord|null, gloss|null, note|null] */
 const LESSONS=[
 {title:"Lesson 1",newWords:["estas","ĝi","pano","akvo","bona","trinki","manĝi"],sentences:[
-["estas","(is / am / are)","estas","estas = is/am/are",null],
+["estas","(is / am / are)","estas","is / am / are",null],
 ["estas","(is / am / are)",null,null,null],
-["ĝi","it","ĝi","ĝi = it",null],
+["ĝi","it","ĝi","it",null],
 ["ĝi","it",null,null,null],
 ["estas","(is / am / are)",null,null,null],
 ["ĝi","it",null,null,null],
-["Ĝi estas pano.","It is bread.","pano","pano = bread",null],
+["Ĝi estas pano.","It is bread.","pano","bread",null],
 ["Ĝi estas pano.","It is bread.",null,null,null],
 ["Pano estas.","Bread is / there is bread.",null,null,null],
 ["Ĝi estas pano.","It is bread.",null,null,null],
 ["Pano.","Bread.",null,null,null],
-["Ĝi estas akvo.","It is water.","akvo","akvo = water",null],
+["Ĝi estas akvo.","It is water.","akvo","water",null],
 ["Ĝi estas akvo.","It is water.",null,null,null],
 ["Akvo.","Water.",null,null,null],
 ["Ĝi estas akvo.","It is water.",null,null,null],
-["Pano estas bona.","Bread is good.","bona","bona = good",null],
+["Pano estas bona.","Bread is good.","bona","good",null],
 ["Akvo estas bona.","Water is good.",null,null,null],
 ["Pano estas bona.","Bread is good.",null,null,null],
 ["Akvo estas bona.","Water is good.",null,null,null],
-["Mi trinkas akvon.","I drink water.","trinki","trinki = to drink","Verb ends in -as for present tense. Object takes -n."],
+["Mi trinkas akvon.","I drink water.","trinki","to drink","Verb ends in -as for present tense. Object takes -n."],
 ["Mi trinkas akvon.","I drink water.",null,null,null],
-["Mi manĝas panon.","I eat bread.","manĝi","manĝi = to eat",null],
+["Mi manĝas panon.","I eat bread.","manĝi","to eat",null],
 ["Mi manĝas panon.","I eat bread.",null,null,null],
 ["Mi trinkas akvon kaj manĝas panon.","I drink water and eat bread.",null,null,"kaj = and"],
 ["Akvo estas bona, kaj pano estas bona.","Water is good, and bread is good.",null,null,null]]},
 {title:"Lesson 2",newWords:["domo","libro","granda","malgranda","vidi"],sentences:[
-["domo","house","domo","domo = house",null],
-["domo","house",null,null,null],
-["libro","book","libro","libro = book",null],
-["libro","book",null,null,null],
-["La domo estas granda.","The house is big.","granda","granda = big",null],
-["La domo estas granda.","The house is big.",null,null,null],
-["La libro estas malgranda.","The book is small.","malgranda","malgranda = small","mal- is a prefix meaning opposite (granda → malgranda)."],
-["La libro estas malgranda.","The book is small.",null,null,null],
-["Mi vidas domon.","I see a house.","vidi","vidi = to see",null],
-["Mi vidas domon.","I see a house.",null,null,null],
+["La domo estas bona.","The house is good.","domo","house",null],
+["Ĝi estas domo.","It is a house.",null,null,null],
+["La libro estas bona.","The book is good.","libro","book",null],
+["Ĝi estas libro.","It is a book.",null,null,null],
+["La domo estas granda.","The house is big.","granda","big",null],
+["La libro estas granda.","The book is big.",null,null,null],
+["La libro estas malgranda.","The book is small.","malgranda","small","mal- is a prefix meaning opposite (granda → malgranda)."],
+["La domo estas malgranda.","The house is small.",null,null,null],
+["Mi vidas domon.","I see a house.","vidi","to see",null],
 ["Mi vidas libron.","I see a book.",null,null,null],
-["Mi vidas libron.","I see a book.",null,null,null],
-["La granda domo estas bona.","The big house is good.",null,null,null],
-["La malgranda libro estas bona.","The small book is good.",null,null,null],
 ["Mi vidas grandan domon.","I see a big house.",null,null,"Adjective takes -an when describing an -on object."],
 ["Mi vidas malgrandan libron.","I see a small book.",null,null,null],
 ["Ĉu la domo estas granda?","Is the house big?",null,null,"ĉu at the start makes a yes/no question."],
@@ -161,21 +168,22 @@ const LESSONS=[
 ["Mi vidas domon kaj libron.","I see a house and a book.",null,null,null],
 ["Akvo estas en la domo.","Water is in the house.",null,null,"en = in"],
 ["Pano estas en la domo.","Bread is in the house.",null,null,null],
+["La libro estas en la domo.","The book is in the house.",null,null,null],
 ["Mi trinkas akvon en la domo.","I drink water in the house.",null,null,null],
-["Mi manĝas panon en la domo.","I eat bread in the house.",null,null,null]]},
+["Mi manĝas panon en la domo.","I eat bread in the house.",null,null,null],
+["Mi vidas la domon kaj la libron.","I see the house and the book.",null,null,null],
+["La granda domo estas bona.","The big house is good.",null,null,null]]},
 {title:"Lesson 3",newWords:["homo","amiko","paroli","aŭdi","kompreni"],sentences:[
-["homo","person","homo","homo = person",null],
-["homo","person",null,null,null],
-["amiko","friend","amiko","amiko = friend",null],
-["amiko","friend",null,null,null],
-["La homo parolas.","The person speaks.","paroli","paroli = to speak",null],
-["La homo parolas.","The person speaks.",null,null,null],
-["Mi aŭdas la homon.","I hear the person.","aŭdi","aŭdi = to hear",null],
-["Mi aŭdas la homon.","I hear the person.",null,null,null],
-["Mi komprenas.","I understand.","kompreni","kompreni = to understand",null],
-["Mi komprenas.","I understand.",null,null,null],
+["La homo estas bona.","The person is good.","homo","person",null],
+["Ĝi estas homo.","It is a person.",null,null,null],
+["La amiko estas bona.","The friend is good.","amiko","friend",null],
+["Ĝi estas amiko.","It is a friend.",null,null,null],
+["La homo parolas.","The person speaks.","paroli","to speak",null],
 ["La amiko parolas.","The friend speaks.",null,null,null],
+["Mi aŭdas la homon.","I hear the person.","aŭdi","to hear",null],
 ["Mi aŭdas la amikon.","I hear the friend.",null,null,null],
+["Mi komprenas.","I understand.","kompreni","to understand",null],
+["Mi komprenas la homon.","I understand the person.",null,null,null],
 ["Ĉu vi komprenas?","Do you understand?",null,null,null],
 ["Ĉu la homo parolas?","Does the person speak?",null,null,null],
 ["Ĉu vi aŭdas la homon?","Do you hear the person?",null,null,null],
@@ -188,7 +196,9 @@ const LESSONS=[
 ["La homo estas en la domo.","The person is in the house.",null,null,null],
 ["La amiko estas en la domo.","The friend is in the house.",null,null,null],
 ["Mi parolas kun la homo en la domo.","I speak with the person in the house.",null,null,null],
-["Mi aŭdas la amikon en la domo.","I hear the friend in the house.",null,null,null]]}
+["Mi aŭdas la amikon en la domo.","I hear the friend in the house.",null,null,null],
+["Mi komprenas la homon kaj la amikon.","I understand the person and the friend.",null,null,null],
+["La homo estas en la domo, kaj la amiko estas en la domo.","The person is in the house, and the friend is in the house.",null,null,null]]}
 ];
 const S={li:0,si:0,mode:"reading",speed:1,running:false,timer:null,l1:true,l2:true,autoEo:false,autoEn:false};
 const $=id=>document.getElementById(id);
@@ -212,7 +222,7 @@ $("line1").classList.toggle("off",!S.l1);
 $("line2").classList.toggle("off",!S.l2);
 const hasWord=!!nw;
 $("wordBox").classList.toggle("hide",!hasWord);
-if(hasWord)$("wordTxt").innerHTML=`<b>${gloss||nw}</b>`;
+if(hasWord){$("wordTxt").textContent=nw;$("wordEng").textContent=gloss||"";}
 $("noteBox").classList.toggle("hide",!note);
 if(note)$("noteTxt").textContent=note;
 $("autoEo").classList.toggle("on",S.autoEo);

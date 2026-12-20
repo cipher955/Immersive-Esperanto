@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Immersive Esperanto</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1d1f; --muted:#8a8a8e;
+    --line:#e3e3e6; --accent:#2a7d5f; --accent-soft:#e6f2ec;
+    --bad:#c0392b; --good:#2a7d5f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;}
+  button{font:inherit;cursor:pointer}
+  .app{display:flex;flex-direction:column;height:100%}
+
+  /* Top bar */
+  header{display:flex;align-items:center;gap:12px;padding:10px 16px;
+    background:var(--panel);border-bottom:1px solid var(--line);}
+  header h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.02em}
+  header .spacer{flex:1}
+  .pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);
+    color:var(--accent);font-weight:600}
+  .iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:8px;
+    padding:6px 10px;font-size:13px}
+
+  /* Layout */
+  main{flex:1;display:flex;min-height:0}
+  aside{width:280px;background:var(--panel);border-right:1px solid var(--line);
+    overflow:auto;padding:12px}
+  section.stage{flex:1;display:flex;flex-direction:column;min-width:0;padding:20px;
+    align-items:center;justify-content:center;gap:18px;overflow:auto}
+
+  /* Sidebar */
+  .side-title{font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--muted);margin:8px 4px 6px}
+  .lesson{display:flex;justify-content:space-between;align-items:center;
+    padding:8px 10px;border-radius:8px;font-size:14px;cursor:pointer}
+  .lesson:hover{background:#f0f0f2}
+  .lesson.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .lesson.locked{color:#c7c7cc;cursor:not-allowed}
+  .lesson small{color:var(--muted);font-weight:400}
+
+  /* Card */
+  .card{width:min(720px,100%);background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .lesson-label{font-size:12px;color:var(--muted);letter-spacing:.08em;
+    text-transform:uppercase;margin-bottom:18px}
+  .eo{font-size:34px;font-weight:600;line-height:1.5;min-height:52px}
+  .eo .new{color:var(--accent);font-weight:700}
+  .en{font-size:20px;color:#444;margin-top:14px;min-height:28px}
+  .hint{font-size:13px;color:var(--muted);margin-top:22px}
+
+  /* Progressive reveal lines */
+  .line{margin-top:10px;transition:opacity .15s}
+  .hidden{visibility:hidden}
+
+  /* Controls */
+  .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+    width:min(720px,100%)}
+  .btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;
+    padding:10px 16px;font-size:14px}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.ghost{background:transparent}
+  .btn:active{transform:translateY(1px)}
+  .speedrow{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+  .speedrow button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);font-size:13px}
+  .speedrow button.on{background:var(--accent-soft);color:var(--accent);
+    border-color:var(--accent);font-weight:600}
+
+  /* Repetition bar */
+  .repbar{display:flex;gap:10px;align-items:center;width:min(720px,100%);
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:10px 14px;font-size:13px;color:var(--muted)}
+  .repbar input[type=number]{width:64px}
+  .repbar label{display:flex;gap:6px;align-items:center}
+
+  /* Progress */
+  .progress{width:min(720px,100%);height:4px;background:var(--line);
+    border-radius:999px;overflow:hidden}
+  .progress > div{height:100%;background:var(--accent);width:0}
+
+  /* Stats footer */
+  footer{font-size:12px;color:var(--muted);text-align:center;padding:8px}
+
+  /* Mobile */
+  @media (max-width:820px){
+    aside{display:none}
+    aside.open{display:block;position:absolute;z-index:10;top:49px;bottom:0;
+      left:0;width:80%;box-shadow:2px 0 12px rgba(0,0,0,.12)}
+    .eo{font-size:28px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="iconbtn" id="menuBtn" style="display:none">☰</button>
+    <h1>Immersive Esperanto</h1>
+    <span class="pill" id="lessonPill">Lesson 1</span>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="statsBtn">Stats</button>
+  </header>
+
+  <main>
+    <aside id="sidebar">
+      <div class="side-title">Serial Course</div>
+      <div id="lessonList"></div>
+      <div class="side-title">Study Mode</div>
+      <div class="lesson" data-mode="reading">Reading</div>
+      <div class="lesson" data-mode="listening">Listening</div>
+      <div class="lesson" data-mode="repetition">Repetition Training</div>
+    </aside>
+
+    <section class="stage">
+      <div class="progress"><div id="progFill"></div></div>
+
+      <div class="card" id="card">
+        <div class="lesson-label" id="cardLabel">Lesson 1 · 1 / 25</div>
+        <div class="eo" id="eoLine">Bonan matenon.</div>
+
+        <div class="line hidden" id="enLine"></div>
+        <div class="line hidden" id="wordLine" style="font-size:15px;color:var(--muted)"></div>
+
+        <div class="hint" id="hint">Tap “Reveal” to see the translation.</div>
+      </div>
+
+      <div class="controls">
+        <button class="btn ghost" id="prevBtn">← Prev</button>
+        <button class="btn primary" id="playBtn">▶ Play</button>
+        <button class="btn" id="revealBtn">Reveal</button>
+        <button class="btn ghost" id="nextBtn">Next →</button>
+      </div>
+
+      <div class="speedrow">
+        <span>Speed:</span>
+        <button data-speed="0.7">Slow</button>
+        <button data-speed="1" class="on">Normal</button>
+        <button data-speed="1.15">Fast</button>
+        <span style="margin-left:12px" id="voiceStatus"></span>
+      </div>
+
+      <div class="repbar">
+        <label>Repeats <input type="number" id="repCount" value="3" min="1" max="20"></label>
+        <label>Delay <input type="number" id="repDelay" value="1.2" step="0.2" min="0" max="10"> s</label>
+        <button class="btn" id="loopBtn">Start Loop</button>
+        <button class="btn ghost" id="stopLoopBtn" style="display:none">Stop</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">Space = play · R = reveal · ← → navigate</footer>
+</div>
+
+<script>
+/* ============================================================
+   LESSON DATA — Immersive Chinese structure:
+   25 sentences per lesson, ~5 new words, zero unknown words.
+   Each sentence: [Esperanto, English, newWordOrNull]
+   The "newWord" marks which word this sentence introduces.
+   All other words must come from earlier lessons or glue list.
+   ============================================================ */
+const GLUE = new Set([
+  // grammatical glue assumed free from lesson 1
+  "la","kaj","aŭ","de","en","al","mi","vi","li","ŝi","ĝi","ni","ili",
+  "estas","estos","estis","ne","jes","tre","ĉi","tio","ĉu","por","kun",
+  "sur","sub","antaŭ","post","sed","do","nun","hodiaŭ","bone"
+]);
+
+const LESSONS = [
+  {
+    title:"Lesson 1",
+    newWords:["akvo","pano","bona","manĝi","trinki"],
+    sentences:[
+      ["Ĝi estas akvo.","It is water.","akvo"],
+      ["Ĝi estas pano.","It is bread.","pano"],
+      ["Akvo estas bona.","Water is good.","bona"],
+      ["Pano estas bona.","Bread is good.",null],
+      ["Mi trinkas akvon.","I drink water.","trinki"],
+      ["Mi manĝas panon.","I eat bread.","manĝi"],
+      ["Akvo ankaŭ estas bona.","Water is also good.",null],
+      ["Pano ankaŭ estas bona.","Bread is also good.",null],
+      ["Mi ankaŭ trinkas akvon.","I also drink water.",null],
+      ["Mi ankaŭ manĝas panon.","I also eat bread.",null],
+      ["La akvo estas bona.","The water is good.",null],
+      ["La pano estas bona.","The bread is good.",null],
+      ["Ĉu akvo estas bona?","Is water good?",null],
+      ["Ĉu pano estas bona?","Is bread good?",null],
+      ["Ĉu vi trinkas akvon?","Do you drink water?",null],
+      ["Ĉu vi manĝas panon?","Do you eat bread?",null],
+      ["Ĝi estas akvo. Ĝi estas bona.","It is water. It is good.",null],
+      ["Ĝi estas pano. Ĝi estas bona.","It is bread. It is good.",null],
+      ["Mi trinkas akvon. Ĝi estas bona.","I drink water. It is good.",null],
+      ["Mi manĝas panon. Ĝi estas bona.","I eat bread. It is good.",null],
+      ["Akvo kaj pano estas bonaj.","Water and bread are good.",null],
+      ["Mi trinkas akvon kaj manĝas panon.","I drink water and eat bread.",null],
+      ["La akvo estas bona, kaj la pano estas bona.","The water is good, and the bread is good.",null],
+      ["Akvo estas bona. Mi trinkas akvon.","Water is good. I drink water.",null],
+      ["Pano estas bona. Mi manĝas panon.","Bread is good. I eat bread.",null]
+    ]
+  },
+  {
+    title:"Lesson 2",
+    newWords:["domo","libro","granda","malgranda","vidi"],
+    sentences:[
+      ["Ĝi estas domo.","It is a house.","domo"],
+      ["Ĝi estas libro.","It is a book.","libro"],
+      ["La domo estas granda.","The house is big.","granda"],
+      ["La libro estas malgranda.","The book is small.","malgranda"],
+      ["Mi vidas domon.","I see a house.","vidi"],
+      ["Mi vidas libron.","I see a book.",null],
+      ["La granda domo estas bona.","The big house is good.",null],
+      ["La malgranda libro estas bona.","The small book is good.",null],
+      ["Mi vidas grandan domon.","I see a big house.",null],
+      ["Mi vidas malgrandan libron.","I see a small book.",null],
+      ["Ĉu la domo estas granda?","Is the house big?",null],
+      ["Ĉu la libro estas malgranda?","Is the book small?",null],
+      ["Ĉu vi vidas domon?","Do you see a house?",null],
+      ["Ĉu vi vidas libron?","Do you see a book?",null],
+      ["La domo kaj la libro estas bonaj.","The house and the book are good.",null],
+      ["Mi vidas domon kaj libron.","I see a house and a book.",null],
+      ["La granda domo estas bona, kaj la malgranda libro estas bona.","The big house is good, and the small book is good.",null],
+      ["Mi vidas grandan domon. Ĝi estas bona.","I see a big house. It is good.",null],
+      ["Mi vidas malgrandan libron. Ĝi estas bona.","I see a small book. It is good.",null],
+      ["Akvo estas en la domo.","Water is in the house.",null],
+      ["Pano estas en la domo.","Bread is in the house.",null],
+      ["La libro estas en la domo.","The book is in the house.",null],
+      ["Mi trinkas akvon en la domo.","I drink water in the house.",null],
+      ["Mi manĝas panon en la domo.","I eat bread in the house.",null],
+      ["Mi vidas la domon kaj la libron.","I see the house and the book.",null]
+    ]
+  },
+  {
+    title:"Lesson 3",
+    newWords:["homo","amiko","paroli","aŭdi","kompreni"],
+    sentences:[
+      ["Ĝi estas homo.","It is a person.","homo"],
+      ["Ĝi estas amiko.","It is a friend.","amiko"],
+      ["La homo parolas.","The person speaks.","paroli"],
+      ["Mi aŭdas la homon.","I hear the person.","aŭdi"],
+      ["Mi komprenas.","I understand.","kompreni"],
+      ["La amiko parolas.","The friend speaks.",null],
+      ["Mi aŭdas la amikon.","I hear the friend.",null],
+      ["Ĉu vi komprenas?","Do you understand?",null],
+      ["Ĉu la homo parolas?","Does the person speak?",null],
+      ["Ĉu vi aŭdas la homon?","Do you hear the person?",null],
+      ["La homo estas amiko.","The person is a friend.",null],
+      ["La amiko estas homo.","The friend is a person.",null],
+      ["Mi parolas kun la amiko.","I speak with the friend.",null],
+      ["Mi parolas kun la homo.","I speak with the person.",null],
+      ["La homo parolas, kaj mi aŭdas.","The person speaks, and I hear.",null],
+      ["La amiko parolas, kaj mi komprenas.","The friend speaks, and I understand.",null],
+      ["Mi vidas la homon kaj aŭdas lin.","I see the person and hear him.",null],
+      ["Mi vidas la amikon kaj parolas kun li.","I see the friend and speak with him.",null],
+      ["La homo estas en la domo.","The person is in the house.",null],
+      ["La amiko estas en la domo.","The friend is in the house.",null],
+      ["Mi parolas kun la homo en la domo.","I speak with the person in the house.",null],
+      ["Mi aŭdas la amikon en la domo.","I hear the friend in the house.",null],
+      ["Ĉu la homo komprenas?","Does the person understand?",null],
+      ["Ĉu la amiko komprenas?","Does the friend understand?",null],
+      ["Mi komprenas la homon kaj la amikon.","I understand the person and the friend.",null]
+    ]
+  }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  lessonIndex: 0,
+  sentenceIndex: 0,
+  mode: "reading",          // reading | listening | repetition
+  speed: 1,
+  revealed: false,
+  loopTimer: null,
+  loopRunning: false,
+  progress: loadProgress()
+};
+
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem("ie_progress")||"{}"); }
+  catch(e){ return {}; }
+}
+function saveProgress(){
+  localStorage.setItem("ie_progress", JSON.stringify(state.progress));
+}
+
+/* ============================================================
+   SPEECH
+   ============================================================ */
+let voices = [];
+let eoVoice = null;
+function loadVoices(){
+  voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  eoVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("eo")) || null;
+  const status = document.getElementById("voiceStatus");
+  if(!window.speechSynthesis){ status.textContent = "No speech API"; return; }
+  status.textContent = eoVoice ? "Esperanto voice ✓" : "Fallback voice";
+}
+if(window.speechSynthesis){
+  speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+}
+
+function speak(text, speedOverride, onEnd){
+  if(!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "eo";
+  if(eoVoice) u.voice = eoVoice;
+  u.rate = speedOverride ?? state.speed;
+  u.pitch = 1;
+  if(onEnd) u.onend = onEnd;
+  speechSynthesis.speak(u);
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const $ = id => document.getElementById(id);
+
+function currentLesson(){ return LESSONS[state.lessonIndex]; }
+function currentSentence(){ return currentLesson().sentences[state.sentenceIndex]; }
+
+function renderLessonList(){
+  const list = $("lessonList");
+  list.innerHTML = "";
+  LESSONS.forEach((L, i) => {
+    const el = document.createElement("div");
+    el.className = "lesson" + (i === state.lessonIndex ? " active" : "");
+    el.innerHTML = `<span>${L.title}</span><small>${L.sentences.length} sentences</small>`;
+    el.onclick = () => { state.lessonIndex = i; state.sentenceIndex = 0; state.revealed = false; render(); };
+    list.appendChild(el);
+  });
+}
+
+function render(){
+  const L = currentLesson();
+  const [eo, en, newWord] = currentSentence();
+
+  $("lessonPill").textContent = L.title;
+  $("cardLabel").textContent = `${L.title} · ${state.sentenceIndex+1} / ${L.sentences.length}`;
+
+  // Highlight the new word on first appearance in this lesson
+  let eoHtml = eo;
+  if(newWord){
+    const safe = newWord.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    const re = new RegExp("(" + safe + "\\w*)", "i");
+    eoHtml = eo.replace(re, '<span class="new">$1</span>');
+  }
+  $("eoLine").innerHTML = eoHtml;
+
+  // Progressive reveal
+  $("enLine").textContent = en;
+  $("wordLine").textContent = newWord ? `New word: ${newWord}` : "";
+  $("enLine").classList.toggle("hidden", !state.revealed);
+  $("wordLine").classList.toggle("hidden", !state.revealed || !newWord);
+  $("hint").style.display = state.revealed ? "none" : "block";
+  $("revealBtn").textContent = state.revealed ? "Hide" : "Reveal";
+
+  // Listening mode: hide Esperanto until reveal
+  const showEo = state.mode !== "listening" || state.revealed;
+  $("eoLine").style.visibility = showEo ? "visible" : "hidden";
+
+  // Progress bar across whole course
+  const total = LESSONS.reduce((n,l)=>n+l.sentences.length,0);
+  let done = 0;
+  for(let i=0;i<state.lessonIndex;i++) done += LESSONS[i].sentences.length;
+  done += state.sentenceIndex;
+  $("progFill").style.width = (done/total*100) + "%";
+
+  // Speed buttons
+  document.querySelectorAll(".speedrow button").forEach(b => {
+    b.classList.toggle("on", parseFloat(b.dataset.speed) === state.speed);
+  });
+
+  // Persist position
+  state.progress.lastLesson = state.lessonIndex;
+  state.progress.lastSentence = state.sentenceIndex;
+  saveProgress();
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function nextSentence(){
+  const L = currentLesson();
+  if(state.sentenceIndex < L.sentences.length-1){
+    state.sentenceIndex++;
+  } else if(state.lessonIndex < LESSONS.length-1){
+    state.lessonIndex++;
+    state.sentenceIndex = 0;
+  } else {
+    // end of course
+    state.sentenceIndex = L.sentences.length-1;
+    return;
+  }
+  state.revealed = false;
+  render();
+  if(state.mode === "listening") setTimeout(()=>speak(currentSentence()[0]), 250);
+}
+function prevSentence(){
+  if(state.sentenceIndex > 0){
+    state.sentenceIndex--;
+  } else if(state.lessonIndex > 0){
+    state.lessonIndex--;
+    state.sentenceIndex = LESSONS[state.lessonIndex].sentences.length-1;
+  }
+  state.revealed = false;
+  render();
+}
+
+/* ============================================================
+   REPETITION LOOP
+   ============================================================ */
+function stopLoop(){
+  state.loopRunning = false;
+  if(state.loopTimer){ clearTimeout(state.loopTimer); state.loopTimer = null; }
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  $("loopBtn").style.display = "";
+  $("stopLoopBtn").style.display = "none";
+}
+
+function startLoop(){
+  stopLoop();
+  state.loopRunning = true;
+  $("loopBtn").style.display = "none";
+  $("stopLoopBtn").style.display = "";
+
+  const repeats = Math.max(1, parseInt($("repCount").value)||3);
+  const delay = Math.max(0, parseFloat($("repDelay").value)||1.2);
+  let count = 0;
+
+  function step(){
+    if(!state.loopRunning) return;
+    const [eo] = currentSentence();
+    speak(eo, state.speed, () => {
+      count++;
+      if(count >= repeats){
+        count = 0;
+        state.loopTimer = setTimeout(() => {
+          if(!state.loopRunning) return;
+          // advance to next sentence automatically, wrapping
+          const L = currentLesson();
+          state.sentenceIndex = (state.sentenceIndex + 1) % L.sentences.length;
+          state.revealed = false;
+          render();
+          step();
+        }, delay*1000);
+      } else {
+        state.loopTimer = setTimeout(step, delay*1000);
+      }
+    });
+  }
+  step();
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+$("playBtn").onclick = () => speak(currentSentence()[0]);
+$("revealBtn").onclick = () => { state.revealed = !state.revealed; render(); };
+$("nextBtn").onclick = nextSentence;
+$("prevBtn").onclick = prevSentence;
+$("loopBtn").onclick = startLoop;
+$("stopLoopBtn").onclick = stopLoop;
+$("statsBtn").onclick = () => alert(
+  `Lesson ${state.lessonIndex+1}/${LESSONS.length}\n` +
+  `Sentence ${state.sentenceIndex+1}/${currentLesson().sentences.length}\n` +
+  `Mode: ${state.mode}\n` +
+  `Progress saved in localStorage.`
+);
+
+document.querySelectorAll(".speedrow button").forEach(b => {
+  b.onclick = () => { state.speed = parseFloat(b.dataset.speed); render(); };
+});
+
+document.querySelectorAll("[data-mode]").forEach(el => {
+  el.onclick = () => {
+    state.mode = el.dataset.mode;
+    state.revealed = false;
+    document.querySelectorAll("[data-mode]").forEach(x=>x.classList.remove("active"));
+    el.classList.add("active");
+    render();
+    if(state.mode === "listening") speak(currentSentence()[0]);
+    if(state.mode === "repetition") startLoop();
+  };
+});
+
+document.addEventListener("keydown", e => {
+  if(e.target.tagName === "INPUT") return;
+  if(e.code === "Space"){ e.preventDefault(); speak(currentSentence()[0]); }
+  if(e.key.toLowerCase() === "r"){ state.revealed = !state.revealed; render(); }
+  if(e.key === "ArrowRight") nextSentence();
+  if(e.key === "ArrowLeft") prevSentence();
+});
+
+// Mobile sidebar
+if(window.innerWidth <= 820){
+  $("menuBtn").style.display = "";
+  $("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
+}
+
+// Resume last position
+if(state.progress.lastLesson != null && LESSONS[state.progress.lastLesson]){
+  state.lessonIndex = state.progress.lastLesson;
+  state.sentenceIndex = Math.min(
+    state.progress.lastSentence||0,
+    LESSONS[state.lessonIndex].sentences.length-1
+  );
+}
+
+/* ============================================================
+   ZERO-UNKNOWN VALIDATION (runs on load, logs leaks)
+   ============================================================ */
+(function validateRamp(){
+  const known = new Set(GLUE);
+  const leaks = [];
+  LESSONS.forEach((L, li) => {
+    L.newWords.forEach(w => known.add(w));
+    L.sentences.forEach(([eo]) => {
+      const words = eo.toLowerCase()
+        .replace(/[.,!?;:]/g,"")
+        .split(/\s+/);
+      words.forEach(w => {
+        // strip Esperanto grammatical endings lightly for check
+        const base = w.replace(/(ojn|oj|on|an|aj|jn|n|j|a|o|e|i|u|as|is|os|us)$/,"");
+        if(!known.has(w) && !known.has(base)){
+          leaks.push(`L${li+1}: "${w}" in "${eo}"`);
+        }
+      });
+    });
+  });
+  if(leaks.length){
+    console.warn("Zero-unknown ramp leaks:", leaks);
+  } else {
+    console.log("✓ Zero-unknown ramp validated across all lessons.");
+  }
+})();
+
+renderLessonList();
+render();
+</script>
+</body>
+</html>

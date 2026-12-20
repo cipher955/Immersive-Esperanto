@@ -25,14 +25,14 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;overflow:auto}
 .view{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 22px;text-align:center}
 .lab{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
-.line1{font-size:32px;font-weight:600;line-height:1.5;min-height:48px;cursor:pointer;user-select:none;padding:6px;border-radius:8px}
+.line1{font-size:32px;font-weight:600;line-height:1.5;min-height:48px;cursor:pointer;user-select:none;padding:6px;border-radius:8px;transition:opacity .15s}
 .line1:hover{background:#f6f6f8}
 .line1 .new{color:var(--accent);font-weight:700}
-.line2{font-size:20px;color:#444;margin-top:10px;min-height:28px;cursor:pointer;user-select:none;padding:6px;border-radius:8px}
+.line2{font-size:20px;color:#444;margin-top:10px;min-height:28px;cursor:pointer;user-select:none;padding:6px;border-radius:8px;transition:opacity .15s}
 .line2:hover{background:#f6f6f8}
 .note{margin-top:14px;background:#f6f6f8;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:#555;text-align:left;min-height:48px}
 .note b{color:var(--accent);font-weight:600}
-.hidden{visibility:hidden}
+.off{opacity:.12}
 .hint{font-size:13px;color:var(--muted);margin-top:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(700px,100%)}
 .speed{font-size:13px;color:var(--muted)}
@@ -67,10 +67,10 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 <div class="view">
 <div class="lab" id="lab">Lesson 1 · 1 / 25</div>
 <div class="line1" id="line1">estas</div>
-<div class="line2 hidden" id="line2"></div>
-<div class="note" id="note">Tap the Esperanto line to reveal/hide it. Tap the translation to toggle it.</div>
+<div class="line2" id="line2"></div>
+<div class="note" id="note">Tap a line to toggle it on/off. Lines stay clickable even when faded.</div>
 </div>
-<div class="hint" id="hint">Tap a line to toggle it</div>
+<div class="hint" id="hint">Tap Esperanto or English to toggle independently</div>
 <div class="row">
 <button class="btn" id="prev">← Prev</button>
 <button class="btn p" id="play">▶ Play</button>
@@ -146,30 +146,31 @@ const LESSONS=[
 ["Mi parolas kun la homo en la domo.","I speak with the person in the house.",null],
 ["Mi aŭdas la amikon en la domo.","I hear the friend in the house.",null]]}
 ];
-const S={li:0,si:0,mode:"reading",speed:1,running:false,timer:null,l1:true,l2:false};
+const S={li:0,si:0,mode:"reading",speed:1,running:false,timer:null,l1:true,l2:true};
 const $=id=>document.getElementById(id);
 let voices=[],eoVoice=null;
 function loadVoices(){voices=speechSynthesis.getVoices?speechSynthesis.getVoices():[];eoVoice=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("eo"))||null;$("vstat").textContent=eoVoice?"Esperanto voice ✓":"Fallback voice";}
 if(window.speechSynthesis){speechSynthesis.onvoiceschanged=loadVoices;loadVoices();}
 function speak(t,s,onEnd){if(!speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="eo";if(eoVoice)u.voice=eoVoice;u.rate=s??S.speed;if(onEnd)u.onend=onEnd;speechSynthesis.speak(u);}
 const cur=()=>LESSONS[S.li].sentences[S.si];
-function renderList(){$("list").innerHTML="";LESSONS.forEach((L,i)=>{const d=document.createElement("div");d.className="lesson"+(i===S.li?" active":"");d.innerHTML=`<span>${L.title}</span><small>${L.sentences.length} sentences</small><div class="words">${L.newWords.join(" · ")}</div>`;d.onclick=()=>{S.li=i;S.si=0;S.l1=true;S.l2=false;render();};$("list").appendChild(d);});}
+function renderList(){$("list").innerHTML="";LESSONS.forEach((L,i)=>{const d=document.createElement("div");d.className="lesson"+(i===S.li?" active":"");d.innerHTML=`<span>${L.title}</span><small>${L.sentences.length} sentences</small><div class="words">${L.newWords.join(" · ")}</div>`;d.onclick=()=>{S.li=i;S.si=0;S.l1=true;S.l2=true;render();};$("list").appendChild(d);});}
 function render(){const L=LESSONS[S.li];const[eo,en,nw]=cur();
 $("pill").textContent=L.title;$("lab").textContent=`${L.title} · ${S.si+1} / ${L.sentences.length}`;
 let html=eo;if(nw){const re=new RegExp("("+nw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\w*)","i");html=eo.replace(re,'<span class="new">$1</span>');}
-$("line1").innerHTML=html;$("line2").textContent=en;
-$("line1").classList.toggle("hidden",!S.l1);
-$("line2").classList.toggle("hidden",!S.l2);
+$("line1").innerHTML=html;
+$("line2").textContent=en;
+$("line1").classList.toggle("off",!S.l1);
+$("line2").classList.toggle("off",!S.l2);
 $("note").innerHTML=nw?`<b>${nw}</b> — new word in this sentence.`:`This sentence uses only words you already know.`;
 const total=LESSONS.reduce((n,l)=>n+l.sentences.length,0);let done=0;for(let i=0;i<S.li;i++)done+=LESSONS[i].sentences.length;done+=S.si;
 $("fill").style.width=(done/total*100)+"%";
 document.querySelectorAll(".speed button").forEach(b=>b.classList.toggle("on",parseFloat(b.dataset.s)===S.speed));}
-function next(){const L=LESSONS[S.li];if(S.si<L.sentences.length-1)S.si++;else if(S.li<LESSONS.length-1){S.li++;S.si=0;}else return;S.l1=true;S.l2=false;render();if(S.mode==="listening"){S.l1=false;render();setTimeout(()=>speak(cur()[0]),250);}}
-function prev(){if(S.si>0)S.si--;else if(S.li>0){S.li--;S.si=LESSONS[S.li].sentences.length-1;}S.l1=true;S.l2=false;render();}
+function next(){const L=LESSONS[S.li];if(S.si<L.sentences.length-1)S.si++;else if(S.li<LESSONS.length-1){S.li++;S.si=0;}else return;S.l1=true;S.l2=true;render();if(S.mode==="listening"){S.l1=false;render();setTimeout(()=>speak(cur()[0]),250);}}
+function prev(){if(S.si>0)S.si--;else if(S.li>0){S.li--;S.si=LESSONS[S.li].sentences.length-1;}S.l1=true;S.l2=true;render();}
 function stopLoop(){S.running=false;clearTimeout(S.timer);speechSynthesis&&speechSynthesis.cancel();$("loop").style.display="";$("stop").style.display="none";}
 function startLoop(){stopLoop();S.running=true;$("loop").style.display="none";$("stop").style.display="";
 const reps=Math.max(1,parseInt($("rc").value)||3),delay=Math.max(0,parseFloat($("rd").value)||1.2);let c=0;
-(function step(){if(!S.running)return;speak(cur()[0],S.speed,()=>{c++;if(c>=reps){c=0;S.timer=setTimeout(()=>{if(!S.running)return;const L=LESSONS[S.li];S.si=(S.si+1)%L.sentences.length;S.l1=true;S.l2=false;render();step();},delay*1000);}else S.timer=setTimeout(step,delay*1000);});})();}
+(function step(){if(!S.running)return;speak(cur()[0],S.speed,()=>{c++;if(c>=reps){c=0;S.timer=setTimeout(()=>{if(!S.running)return;const L=LESSONS[S.li];S.si=(S.si+1)%L.sentences.length;S.l1=true;S.l2=true;render();step();},delay*1000);}else S.timer=setTimeout(step,delay*1000);});})();}
 $("play").onclick=e=>{e.stopPropagation();speak(cur()[0]);};
 $("line1").onclick=e=>{e.stopPropagation();S.l1=!S.l1;render();};
 $("line2").onclick=e=>{e.stopPropagation();S.l2=!S.l2;render();};
@@ -177,7 +178,7 @@ $("next").onclick=next;$("prev").onclick=prev;
 $("loop").onclick=startLoop;$("stop").onclick=stopLoop;
 $("stats").onclick=()=>alert(`Lesson ${S.li+1}/${LESSONS.length} · Sentence ${S.si+1}/${LESSONS[S.li].sentences.length}\nMode: ${S.mode}`);
 document.querySelectorAll(".speed button").forEach(b=>b.onclick=()=>{S.speed=parseFloat(b.dataset.s);render();});
-document.querySelectorAll("[data-mode]").forEach(el=>el.onclick=()=>{S.mode=el.dataset.mode;S.l1=true;S.l2=false;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.remove("active"));el.classList.add("active");render();if(S.mode==="listening"){S.l1=false;render();speak(cur()[0]);}if(S.mode==="repetition")startLoop();});
+document.querySelectorAll("[data-mode]").forEach(el=>el.onclick=()=>{S.mode=el.dataset.mode;S.l1=true;S.l2=true;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.remove("active"));el.classList.add("active");render();if(S.mode==="listening"){S.l1=false;render();speak(cur()[0]);}if(S.mode==="repetition")startLoop();});
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.code==="Space"){e.preventDefault();speak(cur()[0]);}if(e.key.toLowerCase()==="r"){S.l1=!S.l1;render();}if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")prev();});
 if(innerWidth<=820){$("menu").style.display="";$("menu").onclick=()=>$("side").classList.toggle("open");}
 renderList();render();

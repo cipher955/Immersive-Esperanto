@@ -7,22 +7,22 @@
 <style>
 :root{--bg:#f7f7f5;--panel:#fff;--ink:#1d1d1f;--muted:#8a8a8e;--line:#e3e3e6;--accent:#2a7d5f;--soft:#e6f2ec}
 *{box-sizing:border-box}
-body{margin:0;height:100vh;background:var(--bg);color:var(--ink);font-family:-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+body{margin:0;height:100vh;background:var(--bg);color:var(--ink);font-family:-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto}
 header h1{font-size:16px;margin:0}
 header .sp{flex:1}
 .pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-weight:600}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
 .btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}
-main{flex:1;display:flex;min-height:0}
-aside{width:280px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:10px}
+main{flex:1;display:flex;min-height:0;position:relative}
+aside{width:280px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:10px;flex:0 0 auto}
 .st{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 4px 6px}
 .lesson{padding:8px 10px;border-radius:8px;font-size:14px;cursor:pointer}
 .lesson:hover{background:#f0f0f2}
 .lesson.active{background:var(--soft);color:var(--accent);font-weight:600}
 .lesson small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:3px}
 .words{font-size:11px;color:var(--accent);margin-top:3px}
-.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:18px;overflow:auto}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:18px;overflow:auto;position:relative}
 .view{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 22px;text-align:left}
 .lab{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;text-align:left}
 .pair{border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -51,8 +51,26 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 .auto button.on{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}
 .rep{display:flex;gap:10px;align-items:center;width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 .rep input{width:56px}
-.prog{width:min(700px,100%);height:4px;background:var(--line);border-radius:999px;overflow:hidden}
+.prog{width:min(700px,100%);height:4px;background:var(--line);border-radius:999px;overflow:hidden;flex:0 0 auto}
 .prog div{height:100%;background:var(--accent);width:0}
+
+/* Fixed bottom nav bar */
+.navbar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--panel);border-top:1px solid var(--line);padding:10px 14px;
+  position:sticky;bottom:0;z-index:5}
+.navbar .btn{min-width:120px}
+
+/* Edge tap zones */
+.edge{position:fixed;top:0;bottom:0;width:14vw;max-width:90px;z-index:4;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;user-select:none}
+.edgeL{left:0}
+.edgeR{right:0}
+.edge:active{background:rgba(42,125,95,.10)}
+.edge::after{content:"";position:absolute;top:50%;transform:translateY(-50%);
+  width:6px;height:64px;background:var(--line);border-radius:3px;opacity:.6}
+.edgeL::after{left:8px}
+.edgeR::after{right:8px}
+
 @media(max-width:820px){aside{display:none}aside.open{display:block;position:absolute;z-index:9;top:48px;bottom:0;left:0;width:80%;box-shadow:2px 0 12px rgba(0,0,0,.12)}.line1{font-size:21px}.line2{font-size:21px}}
 </style>
 </head>
@@ -99,9 +117,7 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 <button id="autoEn">English</button>
 </div>
 <div class="row">
-<button class="btn" id="prev">← Prev</button>
 <button class="btn p" id="play">▶ Play</button>
-<button class="btn" id="next">Next →</button>
 </div>
 <div class="speed">
 <span>Speed:</span>
@@ -118,6 +134,15 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 </div>
 </section>
 </main>
+
+<div class="edge edgeL" id="edgeL" title="Prev"></div>
+<div class="edge edgeR" id="edgeR" title="Next"></div>
+
+<div class="navbar">
+<button class="btn" id="prev">← Prev</button>
+<button class="btn" id="next">Next →</button>
+</div>
+
 <script>
 /* tuple: [esperanto, english, newWord|null, gloss|null, note|null] */
 const LESSONS=[
@@ -243,6 +268,7 @@ $("line2").onclick=e=>{e.stopPropagation();S.l2=!S.l2;render();};
 $("autoEo").onclick=()=>{S.autoEo=!S.autoEo;if(S.autoEo)S.l1=false;render();};
 $("autoEn").onclick=()=>{S.autoEn=!S.autoEn;if(S.autoEn)S.l2=false;render();};
 $("next").onclick=next;$("prev").onclick=prev;
+$("edgeL").onclick=prev;$("edgeR").onclick=next;
 $("loop").onclick=startLoop;$("stop").onclick=stopLoop;
 $("stats").onclick=()=>alert(`Lesson ${S.li+1}/${LESSONS.length} · Sentence ${S.si+1}/${LESSONS[S.li].sentences.length}\nMode: ${S.mode}`);
 document.querySelectorAll(".speed button").forEach(b=>b.onclick=()=>{S.speed=parseFloat(b.dataset.s);render();});

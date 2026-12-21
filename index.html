@@ -2,28 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Immersive Japanese</title>
 <style>
 :root{--bg:#f6f6f4;--panel:#fff;--ink:#1d1d1f;--muted:#8a8a8e;--line:#e3e3e6;--accent:#2a7d5f;--soft:#e6f2ec}
 *{box-sizing:border-box}
 body{margin:0;height:100vh;background:var(--bg);color:var(--ink);font-family:-apple-system,Segoe UI,Roboto,"Noto Sans JP",sans-serif;display:flex;flex-direction:column;overflow:hidden}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto;z-index:10}
-header h1{font-size:15px;margin:0;font-weight:600}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);z-index:10}
+header h1{font-size:15px;margin:0}
 header .sp{flex:1}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
 .btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}
 .pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-weight:600}
 main{flex:1;display:flex;min-height:0;overflow:hidden}
-aside{width:260px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:10px;flex:0 0 auto}
+aside{width:260px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:10px}
 .st{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:10px 4px 6px}
 .lesson{padding:8px 10px;border-radius:8px;font-size:14px;cursor:pointer}
 .lesson:hover{background:#f0f0f2}
 .lesson.active{background:var(--soft);color:var(--accent);font-weight:600}
-.lesson small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}
+.lesson small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 .words{font-size:11px;color:var(--accent);margin-top:2px}
 .stage{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px;overflow:auto}
-.prog{width:min(700px,100%);height:4px;background:var(--line);border-radius:999px;overflow:hidden;flex:0 0 auto}
+.prog{width:min(700px,100%);height:4px;background:var(--line);border-radius:999px;overflow:hidden}
 .prog div{height:100%;background:var(--accent);width:0}
 .view{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .lab{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
@@ -46,34 +46,29 @@ aside{width:260px;background:var(--panel);border-right:1px solid var(--line);ove
 .note-t{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
 rt{font-size:.55em;color:var(--muted);font-weight:400}
 
-/* Bottom pad */
-.pad{flex:0 0 auto;background:var(--panel);border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:8px;z-index:6}
+/* Pad lifted off the bottom edge */
+.pad{background:var(--panel);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:6;margin-bottom:14px}
 .padrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
-.padrow .btn{flex:0 0 auto}
-.padrow select{font:inherit;font-size:13px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);max-width:150px}
-.padrow .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.padrow .seg button{border:none;background:var(--panel);padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;border-right:1px solid var(--line)}
-.padrow .seg button:last-child{border-right:none}
-.padrow .seg button.on{background:var(--soft);color:var(--accent);font-weight:600}
-.padrow .lbl{font-size:12px;color:var(--muted)}
-.playrow{display:flex;gap:8px;align-items:stretch;justify-content:center;width:100%}
-.playrow .arrow{flex:0 0 48px;font-size:20px;padding:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
-.playrow .single{flex:1;max-width:260px;background:var(--accent);color:#fff;border:none;border-radius:10px;font:inherit;font-size:15px;font-weight:600;padding:12px;cursor:pointer}
+.padrow select{font:inherit;font-size:13px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);max-width:150px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:none;background:var(--panel);padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--soft);color:var(--accent);font-weight:600}
+.lbl{font-size:12px;color:var(--muted)}
+.playrow{display:flex;gap:8px;justify-content:center;width:100%}
+.arrow{flex:0 0 48px;font-size:20px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.single{flex:1;max-width:260px;background:var(--accent);color:#fff;border:none;border-radius:10px;font:inherit;font-size:15px;font-weight:600;padding:12px;cursor:pointer}
 .loopbar{width:100%;background:var(--soft);color:var(--accent);border:1px solid var(--accent);border-radius:10px;font:inherit;font-size:14px;font-weight:600;padding:10px;cursor:pointer}
 .loopbar.on{background:var(--accent);color:#fff}
-
-/* Settings sheet */
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .sheet.open{display:flex}
-.sheet .card{background:var(--panel);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:18px;display:flex;flex-direction:column;gap:14px}
+.sheet .card{background:var(--panel);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
 .sheet h2{margin:0;font-size:15px}
-.sheet .row{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:14px;color:#444}
-.sheet .row button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:inherit;font-size:13px;cursor:pointer}
-.sheet .row button.on{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}
-.sheet input{width:56px;font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line)}
-
-/* Edge zones */
-.edge{position:fixed;top:52px;bottom:210px;width:13vw;max-width:80px;z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:14px;color:#444}
+.row button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:inherit;font-size:13px;cursor:pointer}
+.row button.on{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+.row input{width:56px;font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line)}
+.edge{position:fixed;top:52px;bottom:250px;width:13vw;max-width:80px;z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .edgeL{left:0}.edgeR{right:0}
 .edge:active{background:rgba(42,125,95,.10)}
 .edge::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:5px;height:56px;background:var(--line);border-radius:3px;opacity:.5}
@@ -94,10 +89,6 @@ rt{font-size:.55em;color:var(--muted);font-weight:400}
 <aside id="side">
 <div class="st">Serial Course</div>
 <div id="list"></div>
-<div class="st">Study Mode</div>
-<div class="lesson" data-mode="reading">Reading</div>
-<div class="lesson" data-mode="listening">Listening</div>
-<div class="lesson" data-mode="repetition">Repetition Training</div>
 </aside>
 <section class="stage">
 <div class="prog"><div id="fill"></div></div>
@@ -110,58 +101,48 @@ rt{font-size:.55em;color:var(--muted);font-weight:400}
 </div>
 <div class="box hide" id="wordBox">
 <span class="bubble">New word</span>
-<div class="wordrow">
-<span class="weo" id="wordTxt"></span>
-<span class="kana" id="wordKana"></span>
-<span class="vline"></span>
-<span class="wtrans" id="wordEng"></span>
-</div>
+<div class="wordrow"><span class="weo" id="wordTxt"></span><span class="kana" id="wordKana"></span><span class="vline"></span><span class="wtrans" id="wordEng"></span></div>
 </div>
 <div class="box hide" id="noteBox"><div class="note-t">Notes</div><div id="noteTxt"></div></div>
 </div>
 </section>
 </main>
-
 <div class="edge edgeL" id="edgeL"></div>
 <div class="edge edgeR" id="edgeR"></div>
-
 <div class="pad">
-  <div class="playrow">
-    <button class="arrow" id="prev">←</button>
-    <button class="single" id="play">▶ Play</button>
-    <button class="arrow" id="next">→</button>
-  </div>
-  <button class="loopbar" id="loopBar">🔁 Loop Mode: Off</button>
-  <div class="padrow">
-    <span class="lbl">Voice</span>
-    <select id="voiceSel"></select>
-    <button class="btn" id="testVoice">Test</button>
-  </div>
-  <div class="padrow">
-    <span class="lbl">Speed</span>
-    <div class="seg">
-      <button data-s="0.7">Slow</button>
-      <button data-s="1" class="on">Normal</button>
-      <button data-s="1.15">Fast</button>
-    </div>
-  </div>
+<div class="playrow">
+<button class="arrow" id="prev">←</button>
+<button class="single" id="play">▶ Play</button>
+<button class="arrow" id="next">→</button>
 </div>
-
+<button class="loopbar" id="loopBar">🔁 Repeat Play: Off</button>
+<div class="padrow">
+<span class="lbl">Voice</span><select id="voiceSel"></select>
+<button class="btn" id="testVoice">Test</button>
+</div>
+<div class="padrow">
+<span class="lbl">Speed</span>
+<div class="seg">
+<button data-s="0.7">Slow</button>
+<button data-s="1" class="on">Normal</button>
+<button data-s="1.15">Fast</button>
+</div>
+</div>
+</div>
 <div class="sheet" id="sheet">
-  <div class="card">
-    <h2>Settings</h2>
-    <div class="row"><span>Autoplay on new card</span><button id="autoPlay">Off</button></div>
-    <div class="row"><span>Auto-hide Japanese</span><button id="autoJp">Off</button></div>
-    <div class="row"><span>Auto-hide English</span><button id="autoEn">Off</button></div>
-    <div class="row"><span>Furigana</span><button id="furigana">Off</button></div>
-    <div class="row"><span>Repeats</span><input type="number" id="rc" value="3" min="1" max="20"></div>
-    <div class="row"><span>Delay (s)</span><input type="number" id="rd" value="1.2" step="0.2" min="0" max="10"></div>
-    <button class="btn p" id="closeSheet">Close</button>
-  </div>
+<div class="card">
+<h2>Settings</h2>
+<div class="row"><span>Autoplay on new card</span><button id="autoPlay">Off</button></div>
+<div class="row"><span>Auto-hide Japanese</span><button id="autoJp">Off</button></div>
+<div class="row"><span>Auto-hide English</span><button id="autoEn">Off</button></div>
+<div class="row"><span>Furigana</span><button id="furigana">Off</button></div>
+<div class="row"><span>Repeats</span><input type="number" id="rc" value="3" min="1" max="20"></div>
+<div class="row"><span>Delay (s)</span><input type="number" id="rd" value="1.2" step="0.2" min="0" max="10"></div>
+<button class="btn p" id="closeSheet">Close</button>
+</div>
 </div>
 
 <script>
-/* tuple: [japanese, english, newWord|null, gloss|null, note|null] */
 const LESSONS=[
 {title:"Lesson 1",newWords:["これ","それ","です","本","水"],sentences:[
 ["これ","this (near me)","これ","this (near me)",null],
@@ -243,64 +224,56 @@ const LESSONS=[
 ["私は学校で友達に会います。","I meet my friend at school.",null,null,"会う = to meet"]]}
 ];
 const FURI={"本":"ほん","水":"みず","人":"ひと","友達":"ともだち","大きい":"おおきい","小さい":"ちいさい","見る":"みる","見ます":"みます","話す":"はなす","話します":"はなします","話":"はなし","聞く":"きく","聞きます":"ききます","分かる":"わかる","分かります":"わかります","分かりません":"わかりません","行く":"いく","行きます":"いきます","来る":"くる","来ます":"きます","学校":"がっこう","読む":"よむ","読みます":"よみます","飲む":"のむ","飲みます":"のみます","何":"なに","何も":"なにも","会う":"あう","会います":"あいます","私":"わたし","あの人":"あのひと"};
-const S={li:0,si:0,mode:"reading",speed:1,running:false,timer:null,l1:true,l2:true,autoJp:false,autoEn:false,autoPlay:false,furi:false};
+const S={li:0,si:0,speed:1,running:false,timer:null,l1:true,l2:true,autoJp:false,autoEn:false,autoPlay:false,furi:false};
 const $=id=>document.getElementById(id);
 let voices=[],jpVoice=null;
 function loadVoices(){
-  voices=speechSynthesis.getVoices?speechSynthesis.getVoices():[];
-  const sel=$("voiceSel");sel.innerHTML="";
-  const jp=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("ja"));
-  const others=voices.filter(v=>!(v.lang&&v.lang.toLowerCase().startsWith("ja")));
-  jp.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent="🇯🇵 "+v.name;sel.appendChild(o);});
-  others.slice(0,8).forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name;sel.appendChild(o);});
-  const saved=localStorage.getItem("ij_voice");
-  if(saved&&voices.find(v=>v.name===saved))sel.value=saved;
-  else if(jp[0])sel.value=jp[0].name;
-  jpVoice=voices.find(v=>v.name===sel.value)||null;
-  if(!jp.length){const o=document.createElement("option");o.textContent="No Japanese voice";sel.prepend(o);}
+voices=speechSynthesis.getVoices?speechSynthesis.getVoices():[];
+const sel=$("voiceSel");sel.innerHTML="";
+const jp=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("ja"));
+const others=voices.filter(v=>!(v.lang&&v.lang.toLowerCase().startsWith("ja")));
+jp.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent="🇯🇵 "+v.name;sel.appendChild(o);});
+others.slice(0,8).forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name;sel.appendChild(o);});
+const saved=localStorage.getItem("ij_voice");
+if(saved&&voices.find(v=>v.name===saved))sel.value=saved;else if(jp[0])sel.value=jp[0].name;
+jpVoice=voices.find(v=>v.name===sel.value)||null;
+if(!jp.length){const o=document.createElement("option");o.textContent="No Japanese voice";sel.prepend(o);}
 }
 if(window.speechSynthesis){speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,300);}
 function speak(t,s,onEnd){
-  if(!speechSynthesis)return;
-  speechSynthesis.cancel();
-  const v=voices.find(x=>x.name===$("voiceSel").value)||jpVoice;
-  const u=new SpeechSynthesisUtterance(t);
-  u.lang=(v&&v.lang)||"ja-JP";if(v)u.voice=v;
-  u.rate=s??S.speed;u.pitch=1;if(onEnd)u.onend=onEnd;
-  speechSynthesis.speak(u);
+if(!speechSynthesis)return;
+speechSynthesis.cancel();
+const v=voices.find(x=>x.name===$("voiceSel").value)||jpVoice;
+const u=new SpeechSynthesisUtterance(t);
+u.lang=(v&&v.lang)||"ja-JP";if(v)u.voice=v;u.rate=s??S.speed;u.pitch=1;if(onEnd)u.onend=onEnd;
+speechSynthesis.speak(u);
 }
 const cur=()=>LESSONS[S.li].sentences[S.si];
 function renderList(){$("list").innerHTML="";LESSONS.forEach((L,i)=>{const d=document.createElement("div");d.className="lesson"+(i===S.li?" active":"");d.innerHTML=`<span>${L.title}</span><small>${L.sentences.length} sentences</small><div class="words">${L.newWords.join(" · ")}</div>`;d.onclick=()=>{S.li=i;S.si=0;S.l1=!S.autoJp;S.l2=!S.autoEn;renderList();render();if(S.autoPlay)setTimeout(()=>speak(cur()[0]),200);};$("list").appendChild(d);});}
-function furiHtml(text){
-  if(!S.furi)return text;
-  const keys=Object.keys(FURI).sort((a,b)=>b.length-a.length);
-  let out=text;
-  keys.forEach(k=>{const re=new RegExp(k,"g");out=out.replace(re,`<ruby>${k}<rt>${FURI[k]}</rt></ruby>`);});
-  return out;
+function furiHtml(t){
+if(!S.furi)return t;
+const ks=Object.keys(FURI).sort((a,b)=>b.length-a.length);
+let o=t;ks.forEach(k=>{o=o.replace(new RegExp(k,"g"),`<ruby>${k}<rt>${FURI[k]}</rt></ruby>`);});
+return o;
 }
 function render(){
-  const L=LESSONS[S.li];const[eo,en,nw,gloss,note]=cur();
-  $("pill").textContent=L.title;$("lab").textContent=`${L.title} · ${S.si+1} / ${L.sentences.length}`;
-  let html=eo;
-  if(nw){const safe=nw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const re=new RegExp("("+safe+")");html=eo.replace(re,'<span class="new">$1</span>');}
-  $("line1").innerHTML=furiHtml(html);
-  $("line2").textContent=en;
-  $("line1").classList.toggle("off",!S.l1);
-  $("line2").classList.toggle("off",!S.l2);
-  const hasWord=!!nw;
-  $("wordBox").classList.toggle("hide",!hasWord);
-  if(hasWord){$("wordTxt").textContent=nw;$("wordKana").textContent=FURI[nw]||"";$("wordEng").textContent=gloss||"";}
-  $("noteBox").classList.toggle("hide",!note);
-  if(note)$("noteTxt").textContent=note;
-  ["autoJp","autoEn","autoPlay","furigana"].forEach(id=>{
-    const on=id==="autoJp"?S.autoJp:id==="autoEn"?S.autoEn:id==="autoPlay"?S.autoPlay:S.furi;
-    $(id).classList.toggle("on",on);$(id).textContent=on?"On":"Off";
-  });
-  // progress = current lesson only
-  $("fill").style.width=((S.si+1)/L.sentences.length*100)+"%";
-  $("loopBar").classList.toggle("on",S.running);
-  $("loopBar").textContent="🔁 Loop Mode: "+(S.running?"On":"Off");
-  document.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("on",parseFloat(b.dataset.s)===S.speed));
+const L=LESSONS[S.li];const[eo,en,nw,gloss,note]=cur();
+$("pill").textContent=L.title;$("lab").textContent=`${L.title} · ${S.si+1} / ${L.sentences.length}`;
+let h=eo;
+if(nw){const safe=nw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");h=eo.replace(new RegExp("("+safe+")"),'<span class="new">$1</span>');}
+$("line1").innerHTML=furiHtml(h);
+$("line2").textContent=en;
+$("line1").classList.toggle("off",!S.l1);
+$("line2").classList.toggle("off",!S.l2);
+$("wordBox").classList.toggle("hide",!nw);
+if(nw){$("wordTxt").textContent=nw;$("wordKana").textContent=FURI[nw]||"";$("wordEng").textContent=gloss||"";}
+$("noteBox").classList.toggle("hide",!note);
+if(note)$("noteTxt").textContent=note;
+[["autoJp",S.autoJp],["autoEn",S.autoEn],["autoPlay",S.autoPlay],["furigana",S.furi]].forEach(([id,on])=>{$(id).classList.toggle("on",on);$(id).textContent=on?"On":"Off";});
+$("fill").style.width=((S.si+1)/L.sentences.length*100)+"%";
+$("loopBar").classList.toggle("on",S.running);
+$("loopBar").textContent="🔁 Repeat Play: "+(S.running?"On":"Off");
+document.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("on",parseFloat(b.dataset.s)===S.speed));
 }
 function applyAuto(){S.l1=!S.autoJp;S.l2=!S.autoEn;}
 function afterNav(){render();if(S.autoPlay)setTimeout(()=>speak(cur()[0]),200);}
@@ -308,9 +281,9 @@ function next(){const L=LESSONS[S.li];if(S.si<L.sentences.length-1)S.si++;else i
 function prev(){if(S.si>0)S.si--;else if(S.li>0){S.li--;S.si=LESSONS[S.li].sentences.length-1;}applyAuto();renderList();afterNav();}
 function stopLoop(){S.running=false;clearTimeout(S.timer);speechSynthesis&&speechSynthesis.cancel();render();}
 function startLoop(){
-  stopLoop();S.running=true;render();
-  const reps=Math.max(1,parseInt($("rc").value)||3),delay=Math.max(0,parseFloat($("rd").value)||1.2);let c=0;
-  (function step(){if(!S.running)return;speak(cur()[0],S.speed,()=>{c++;if(c>=reps){c=0;S.timer=setTimeout(()=>{if(!S.running)return;const L=LESSONS[S.li];S.si=(S.si+1)%L.sentences.length;applyAuto();render();step();},delay*1000);}else S.timer=setTimeout(step,delay*1000);});})();
+stopLoop();S.running=true;render();
+const reps=Math.max(1,parseInt($("rc").value)||3),delay=Math.max(0,parseFloat($("rd").value)||1.2);let c=0;
+(function step(){if(!S.running)return;speak(cur()[0],S.speed,()=>{c++;if(c>=reps){c=0;S.timer=setTimeout(()=>{if(!S.running)return;const L=LESSONS[S.li];S.si=(S.si+1)%L.sentences.length;applyAuto();render();step();},delay*1000);}else S.timer=setTimeout(step,delay*1000);});})();
 }
 $("play").onclick=()=>speak(cur()[0]);
 $("testVoice").onclick=()=>speak("こんにちは。これは本です。");
@@ -329,7 +302,6 @@ $("closeSheet").onclick=()=>$("sheet").classList.remove("open");
 $("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").classList.remove("open");};
 $("stats").onclick=()=>alert(`Lesson ${S.li+1}/${LESSONS.length} · ${S.si+1}/${LESSONS[S.li].sentences.length}`);
 document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S.speed=parseFloat(b.dataset.s);render();});
-document.querySelectorAll("[data-mode]").forEach(el=>el.onclick=()=>{S.mode=el.dataset.mode;applyAuto();document.querySelectorAll("[data-mode]").forEach(x=>x.classList.remove("active"));el.classList.add("active");render();if(S.mode==="listening"){S.l1=false;render();speak(cur()[0]);}if(S.mode==="repetition")startLoop();});
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;if(e.code==="Space"){e.preventDefault();speak(cur()[0]);}if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")prev();});
 if(innerWidth<=820){$("menu").style.display="";$("menu").onclick=()=>$("side").classList.toggle("open");}
 renderList();render();

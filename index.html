@@ -8,7 +8,7 @@
 :root{--bg:#f7f7f5;--panel:#fff;--ink:#1d1d1f;--muted:#8a8a8e;--line:#e3e3e6;--accent:#2a7d5f;--soft:#e6f2ec}
 *{box-sizing:border-box}
 body{margin:0;height:100vh;background:var(--bg);color:var(--ink);font-family:-apple-system,Segoe UI,Roboto,"Noto Sans JP",sans-serif;display:flex;flex-direction:column;overflow:hidden}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto;position:relative;z-index:10}
 header h1{font-size:16px;margin:0}
 header .sp{flex:1}
 .pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-weight:600}
@@ -57,7 +57,8 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 .voice select{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);max-width:220px}
 .navbar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--panel);border-top:1px solid var(--line);padding:10px 14px;position:sticky;bottom:0;z-index:5}
 .navbar .btn{min-width:120px}
-.edge{position:fixed;top:0;bottom:0;width:14vw;max-width:90px;z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+/* Edge zones start BELOW the header, above the navbar */
+.edge{position:fixed;top:52px;bottom:64px;width:14vw;max-width:90px;z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .edgeL{left:0}.edgeR{right:0}
 .edge:active{background:rgba(42,125,95,.10)}
 .edge::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:6px;height:64px;background:var(--line);border-radius:3px;opacity:.6}
@@ -226,7 +227,7 @@ function loadVoices(){
   const sel=$("voiceSel");sel.innerHTML="";
   const jp=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("ja"));
   const others=voices.filter(v=>!(v.lang&&v.lang.toLowerCase().startsWith("ja")));
-  jp.forEach((v,i)=>{const o=document.createElement("option");o.value=v.name;o.textContent="🇯🇵 "+v.name+" ("+v.lang+")";sel.appendChild(o);});
+  jp.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent="🇯🇵 "+v.name+" ("+v.lang+")";sel.appendChild(o);});
   others.slice(0,10).forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name+" ("+v.lang+")";sel.appendChild(o);});
   const saved=localStorage.getItem("ij_voice");
   if(saved&&voices.find(v=>v.name===saved))sel.value=saved;
@@ -251,11 +252,7 @@ function renderList(){$("list").innerHTML="";LESSONS.forEach((L,i)=>{const d=doc
 function render(){const L=LESSONS[S.li];const[eo,en,nw,gloss,note]=cur();
 $("pill").textContent=L.title;$("lab").textContent=`${L.title} · ${S.si+1} / ${L.sentences.length}`;
 let html=eo;
-if(nw){
-  const safe=nw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-  const re=new RegExp("("+safe+")");
-  html=eo.replace(re,'<span class="new">$1</span>');
-}
+if(nw){const safe=nw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const re=new RegExp("("+safe+")");html=eo.replace(re,'<span class="new">$1</span>');}
 $("line1").innerHTML=html;
 $("line2").textContent=en;
 $("line1").classList.toggle("off",!S.l1);

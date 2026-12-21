@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Immersive Esperanto</title>
+<title>Immersive Japanese</title>
 <style>
 :root{--bg:#f7f7f5;--panel:#fff;--ink:#1d1d1f;--muted:#8a8a8e;--line:#e3e3e6;--accent:#2a7d5f;--soft:#e6f2ec}
 *{box-sizing:border-box}
-body{margin:0;height:100vh;background:var(--bg);color:var(--ink);font-family:-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;height:100vh;background:var(--bg);color:var(--ink);font-family:-apple-system,Segoe UI,Roboto,"Noto Sans JP",sans-serif;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto}
 header h1{font-size:16px;margin:0}
 header .sp{flex:1}
@@ -26,7 +26,7 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 .view{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 22px;text-align:left}
 .lab{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;text-align:left}
 .pair{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.line1{font-size:24px;font-weight:600;line-height:1.4;height:64px;display:flex;align-items:center;justify-content:flex-start;cursor:pointer;user-select:none;padding:0 14px;background:var(--panel);overflow:hidden;text-align:left}
+.line1{font-size:26px;font-weight:600;line-height:1.4;height:64px;display:flex;align-items:center;justify-content:flex-start;cursor:pointer;user-select:none;padding:0 14px;background:var(--panel);overflow:hidden;text-align:left}
 .line1:hover{background:#f6f6f8}
 .line1 .new{color:var(--accent);font-weight:700}
 .sep{height:1px;background:var(--line)}
@@ -37,47 +37,38 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 .box.hide{display:none}
 .bubble{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;border-radius:999px;padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
 .wordrow{display:flex;align-items:center;gap:12px}
-.weo{color:var(--ink);font-weight:700;font-size:16px}
+.weo{color:var(--ink);font-weight:700;font-size:18px}
 .vline{width:1px;height:20px;background:var(--line)}
 .wtrans{color:#555;font-size:15px}
 .note-t{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
 .hint{font-size:13px;color:var(--muted);margin-top:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(700px,100%)}
-.speed{font-size:13px;color:var(--muted)}
+.speed{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
 .speed button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:inherit;font-size:13px;cursor:pointer}
 .speed button.on{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}
-.auto{display:flex;gap:8px;align-items:center;width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.auto{display:flex;gap:8px;align-items:center;width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);flex-wrap:wrap;justify-content:center}
 .auto button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:inherit;font-size:13px;cursor:pointer}
 .auto button.on{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}
-.rep{display:flex;gap:10px;align-items:center;width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.rep{display:flex;gap:10px;align-items:center;width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);flex-wrap:wrap;justify-content:center}
 .rep input{width:56px}
 .prog{width:min(700px,100%);height:4px;background:var(--line);border-radius:999px;overflow:hidden;flex:0 0 auto}
 .prog div{height:100%;background:var(--accent);width:0}
-
-/* Fixed bottom nav bar */
-.navbar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;
-  background:var(--panel);border-top:1px solid var(--line);padding:10px 14px;
-  position:sticky;bottom:0;z-index:5}
+.voice{display:flex;gap:8px;align-items:center;width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);flex-wrap:wrap;justify-content:center}
+.voice select{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);max-width:220px}
+.navbar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--panel);border-top:1px solid var(--line);padding:10px 14px;position:sticky;bottom:0;z-index:5}
 .navbar .btn{min-width:120px}
-
-/* Edge tap zones */
-.edge{position:fixed;top:0;bottom:0;width:14vw;max-width:90px;z-index:4;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;user-select:none}
-.edgeL{left:0}
-.edgeR{right:0}
+.edge{position:fixed;top:0;bottom:0;width:14vw;max-width:90px;z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.edgeL{left:0}.edgeR{right:0}
 .edge:active{background:rgba(42,125,95,.10)}
-.edge::after{content:"";position:absolute;top:50%;transform:translateY(-50%);
-  width:6px;height:64px;background:var(--line);border-radius:3px;opacity:.6}
-.edgeL::after{left:8px}
-.edgeR::after{right:8px}
-
-@media(max-width:820px){aside{display:none}aside.open{display:block;position:absolute;z-index:9;top:48px;bottom:0;left:0;width:80%;box-shadow:2px 0 12px rgba(0,0,0,.12)}.line1{font-size:21px}.line2{font-size:21px}}
+.edge::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:6px;height:64px;background:var(--line);border-radius:3px;opacity:.6}
+.edgeL::after{left:8px}.edgeR::after{right:8px}
+@media(max-width:820px){aside{display:none}aside.open{display:block;position:absolute;z-index:9;top:48px;bottom:0;left:0;width:80%;box-shadow:2px 0 12px rgba(0,0,0,.12)}.line1{font-size:22px}.line2{font-size:20px}}
 </style>
 </head>
 <body>
 <header>
 <button class="btn" id="menu" style="display:none">☰</button>
-<h1>Immersive Esperanto</h1>
+<h1>Immersive Japanese</h1>
 <span class="pill" id="pill">Lesson 1</span>
 <div class="sp"></div>
 <button class="btn" id="stats">Stats</button>
@@ -96,7 +87,7 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 <div class="view">
 <div class="lab" id="lab">Lesson 1 · 1 / 25</div>
 <div class="pair">
-<div class="line1" id="line1">estas</div>
+<div class="line1" id="line1">これ</div>
 <div class="sep"></div>
 <div class="line2" id="line2"></div>
 </div>
@@ -111,20 +102,22 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 <div class="box hide" id="noteBox"><div class="note-t">Notes</div><div id="noteTxt"></div></div>
 </div>
 <div class="hint" id="hint">Tap a line to hide/show it</div>
+<div class="voice">
+<span>Voice:</span>
+<select id="voiceSel"></select>
+<button class="btn" id="testVoice">Test</button>
+</div>
 <div class="auto">
 <span>Auto-hide on new card:</span>
-<button id="autoEo">Esperanto</button>
+<button id="autoJp">Japanese</button>
 <button id="autoEn">English</button>
 </div>
-<div class="row">
-<button class="btn p" id="play">▶ Play</button>
-</div>
+<div class="row"><button class="btn p" id="play">▶ Play</button></div>
 <div class="speed">
 <span>Speed:</span>
 <button data-s="0.7">Slow</button>
 <button data-s="1" class="on">Normal</button>
 <button data-s="1.15">Fast</button>
-<span id="vstat" style="margin-left:10px"></span>
 </div>
 <div class="rep">
 <label>Repeats <input type="number" id="rc" value="3" min="1" max="20"></label>
@@ -144,102 +137,124 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 </div>
 
 <script>
-/* tuple: [esperanto, english, newWord|null, gloss|null, note|null] */
+/* tuple: [japanese, english, newWord|null, gloss|null, note|null] */
 const LESSONS=[
-{title:"Lesson 1",newWords:["estas","ĝi","pano","akvo","bona","trinki","manĝi"],sentences:[
-["estas","(is / am / are)","estas","is / am / are",null],
-["ĝi","it","ĝi","it",null],
-["pano","bread","pano","bread",null],
-["akvo","water","akvo","water",null],
-["Ĝi estas pano.","It is bread.",null,null,null],
-["Ĝi estas akvo.","It is water.",null,null,null],
-["Pano estas bona.","Bread is good.","bona","good",null],
-["Akvo estas bona.","Water is good.",null,null,null],
-["Ĝi estas bona pano.","It is good bread.",null,null,null],
-["Ĝi estas bona akvo.","It is good water.",null,null,null],
-["Mi trinkas akvon.","I drink water.","trinki","to drink","-as = present tense; -n marks the object."],
-["Mi trinkas bonan akvon.","I drink good water.",null,null,"Adjective takes -an with an -on object."],
-["Mi manĝas panon.","I eat bread.","manĝi","to eat",null],
-["Mi manĝas bonan panon.","I eat good bread.",null,null,null],
-["Mi trinkas akvon kaj manĝas panon.","I drink water and eat bread.",null,null,"kaj = and"],
-["Pano estas bona, kaj akvo estas bona.","Bread is good, and water is good.",null,null,null],
-["Mi trinkas akvon, kaj ĝi estas bona.","I drink water, and it is good.",null,null,null],
-["Mi manĝas panon, kaj ĝi estas bona.","I eat bread, and it is good.",null,null,null],
-["Ĉu vi trinkas akvon?","Do you drink water?",null,null,"ĉu starts a yes/no question."],
-["Ĉu vi manĝas panon?","Do you eat bread?",null,null,null],
-["Ĉu la pano estas bona?","Is the bread good?",null,null,"la = the"],
-["Ĉu la akvo estas bona?","Is the water good?",null,null,null],
-["Mi ne trinkas akvon.","I do not drink water.",null,null,"ne = not"],
-["Mi ne manĝas panon.","I do not eat bread.",null,null,null],
-["Mi trinkas akvon, ne panon.","I drink water, not bread.",null,null,null]]},
-{title:"Lesson 2",newWords:["domo","libro","granda","malgranda","vidi"],sentences:[
-["La domo estas granda.","The house is big.","domo","house",null],
-["La libro estas malgranda.","The book is small.","libro","book",null],
-["Ĝi estas granda domo.","It is a big house.","granda","big",null],
-["Ĝi estas malgranda libro.","It is a small book.","malgranda","small","mal- = opposite (granda → malgranda)."],
-["Mi vidas domon.","I see a house.","vidi","to see",null],
-["Mi vidas grandan domon.","I see a big house.",null,null,"-an on the adjective agrees with the -on object."],
-["Mi vidas malgrandan libron.","I see a small book.",null,null,null],
-["Mi vidas libron en la domo.","I see a book in the house.",null,null,"en = in"],
-["Mi vidas domon kaj libron.","I see a house and a book.",null,null,null],
-["La homo trinkas akvon en la domo.","The person drinks water in the house.",null,null,null],
-["La homo manĝas panon en la domo.","The person eats bread in the house.",null,null,null],
-["Mi trinkas akvon en la domo.","I drink water in the house.",null,null,null],
-["Mi manĝas panon en la domo.","I eat bread in the house.",null,null,null],
-["Ĉu la domo estas granda?","Is the house big?",null,null,null],
-["Ĉu la libro estas malgranda?","Is the book small?",null,null,null],
-["Ĉu vi vidas la domon?","Do you see the house?",null,null,null],
-["Ĉu vi vidas la libron?","Do you see the book?",null,null,null],
-["La domo ne estas malgranda.","The house is not small.",null,null,"ne before estas negates the whole clause."],
-["La libro ne estas granda.","The book is not big.",null,null,null],
-["Mi vidas grandan domon, ne malgrandan.","I see a big house, not a small one.",null,null,null],
-["La granda domo estas bona.","The big house is good.",null,null,null],
-["La malgranda libro estas bona.","The small book is good.",null,null,null],
-["Mi vidas la domon kaj la libron.","I see the house and the book.",null,null,null],
-["La domo kaj la libro estas bonaj.","The house and the book are good.",null,null,"-j marks plural."],
-["Mi vidas domon, kaj ĝi estas granda.","I see a house, and it is big.",null,null,null]]},
-{title:"Lesson 3",newWords:["homo","amiko","paroli","aŭdi","kompreni"],sentences:[
-["La homo parolas.","The person speaks.","homo","person",null],
-["La amiko parolas.","The friend speaks.","amiko","friend",null],
-["Mi aŭdas la homon.","I hear the person.","paroli","to speak",null],
-["Mi aŭdas la amikon.","I hear the friend.","aŭdi","to hear",null],
-["Mi komprenas la homon.","I understand the person.","kompreni","to understand",null],
-["Mi komprenas la amikon.","I understand the friend.",null,null,null],
-["La homo parolas, kaj mi aŭdas.","The person speaks, and I hear.",null,null,null],
-["La amiko parolas, kaj mi komprenas.","The friend speaks, and I understand.",null,null,null],
-["Mi parolas kun la amiko.","I speak with the friend.",null,null,"kun = with"],
-["Mi parolas kun la homo en la domo.","I speak with the person in the house.",null,null,null],
-["Mi vidas la homon kaj aŭdas lin.","I see the person and hear him.",null,null,"lin = him (object form of li)."],
-["Mi vidas la amikon kaj parolas kun li.","I see the friend and speak with him.",null,null,"li = he (subject form)."],
-["Ĉu vi komprenas la homon?","Do you understand the person?",null,null,null],
-["Ĉu vi aŭdas la amikon?","Do you hear the friend?",null,null,null],
-["Ĉu la homo parolas kun la amiko?","Does the person speak with the friend?",null,null,null],
-["Mi ne komprenas la homon.","I do not understand the person.",null,null,null],
-["Mi ne aŭdas la amikon.","I do not hear the friend.",null,null,null],
-["La homo estas amiko.","The person is a friend.",null,null,null],
-["La amiko estas homo.","The friend is a person.",null,null,null],
-["La homo manĝas panon, kaj la amiko trinkas akvon.","The person eats bread, and the friend drinks water.",null,null,null],
-["Mi parolas, kaj la homo aŭdas.","I speak, and the person hears.",null,null,null],
-["Mi komprenas, kaj la amiko komprenas.","I understand, and the friend understands.",null,null,null],
-["La homo vidas la domon.","The person sees the house.",null,null,null],
-["La amiko vidas la libron.","The friend sees the book.",null,null,null],
-["Mi komprenas la homon, kaj li komprenas min.","I understand the person, and he understands me.",null,null,"min = me (object form of mi)."]]}
+{title:"Lesson 1",newWords:["これ","それ","です","本","水"],sentences:[
+["これ","this (thing near me)","これ","this (near me)",null],
+["それ","that (thing near you)","それ","that (near you)",null],
+["これです。","It is this.",null,null,"です = polite copula (is/am/are)."],
+["それは本です。","That is a book.","本","book",null],
+["これは水です。","This is water.","水","water",null],
+["それは本ですか。","Is that a book?",null,null,"か at the end makes a yes/no question."],
+["これは水ですか。","Is this water?",null,null,null],
+["これは本です。","This is a book.",null,null,null],
+["それは水です。","That is water.",null,null,null],
+["本です。","It is a book.",null,null,null],
+["水です。","It is water.",null,null,null],
+["これは本ではありません。","This is not a book.",null,null,"ではありません = polite negative of です."],
+["それは水ではありません。","That is not water.",null,null,null],
+["これは本ですか。","Is this a book?",null,null,null],
+["いいえ、それは水です。","No, that is water.",null,null,"いいえ = no"],
+["はい、これは本です。","Yes, this is a book.",null,null,"はい = yes"],
+["これは本で、それは水です。","This is a book, and that is water.",null,null,"で links two clauses (and)."],
+["これは水で、それは本です。","This is water, and that is a book.",null,null,null],
+["これは何ですか。","What is this?",null,null,"何 = what"],
+["それは何ですか。","What is that?",null,null,null],
+["これは本です。それは水です。","This is a book. That is water.",null,null,null],
+["これは水です。それは本です。","This is water. That is a book.",null,null,null],
+["それは本ではありません。","That is not a book.",null,null,null],
+["これは水ではありませんか。","Is this not water?",null,null,null],
+["はい、これは水です。","Yes, this is water.",null,null,null]]},
+{title:"Lesson 2",newWords:["人","友達","大きい","小さい","見る"],sentences:[
+["これは大きい本です。","This is a big book.","大きい","big",null],
+["それは小さい本です。","That is a small book.","小さい","small",null],
+["大きい本です。","It is a big book.",null,null,null],
+["小さい水です。","It is a small water.",null,null,null],
+["あの人は友達です。","That person over there is my friend.","人","person","あの = that (over there)"],
+["友達はあの人です。","The friend is that person.","友達","friend",null],
+["私は本を見ます。","I see a book.","見る","to see",null],
+["私は水を見ます。","I see water.",null,null,null],
+["人を見ます。","I see a person.",null,null,null],
+["友達を見ます。","I see my friend.",null,null,null],
+["私は大きい本を見ます。","I see a big book.",null,null,null],
+["私は小さい水を見ます。","I see a small water.",null,null,null],
+["あの人は大きい人です。","That person is a big person.",null,null,null],
+["あの人は小さい人です。","That person is a small person.",null,null,null],
+["友達は水を見ます。","My friend sees water.",null,null,null],
+["友達は本を見ます。","My friend sees a book.",null,null,null],
+["私は友達を見ます。","I see my friend.",null,null,"を marks the direct object."],
+["私は人を見ます。","I see a person.",null,null,null],
+["これは大きい水ですか。","Is this big water?",null,null,null],
+["それは小さい本ですか。","Is that a small book?",null,null,null],
+["あの人は友達ですか。","Is that person over there your friend?",null,null,null],
+["私は大きい人を見ます。","I see a big person.",null,null,null],
+["私は小さい友達を見ます。","I see a small friend.",null,null,null],
+["これは大きい本で、それは小さい本です。","This is a big book, and that is a small book.",null,null,null],
+["友達は小さい水を見ます。","My friend sees a small water.",null,null,null]]},
+{title:"Lesson 3",newWords:["話す","聞く","分かる","行く","来る"],sentences:[
+["私は話します。","I speak.","話す","to speak",null],
+["友達は話します。","My friend speaks.",null,null,null],
+["私は友達の話を聞きます。","I listen to my friend's talk.","聞く","to listen",null],
+["友達は私の話を聞きます。","My friend listens to my talk.",null,null,null],
+["私は分かります。","I understand.","分かる","to understand",null],
+["友達は分かりますか。","Does your friend understand?",null,null,null],
+["はい、分かります。","Yes, I understand.",null,null,null],
+["いいえ、分かりません。","No, I do not understand.",null,null,"分かりません = negative of 分かります."],
+["私は本を読みます。","I read a book.",null,null,"読む = to read (new verb form)"],
+["友達は水を飲みます。","My friend drinks water.",null,null,"飲む = to drink"],
+["私は学校に行きます。","I go to school.","行く","to go","学校 = school"],
+["友達は学校に来ます。","My friend comes to school.","来る","to come",null],
+["あの人は学校に行きますか。","Does that person go to school?",null,null,null],
+["あの人は学校に来ますか。","Does that person come to school?",null,null,null],
+["私は学校で本を読みます。","I read a book at school.",null,null,"で = at/in (location of action)"],
+["友達は学校で水を飲みます。","My friend drinks water at school.",null,null,null],
+["私は友達と話します。","I speak with my friend.",null,null,"と = with"],
+["友達は人と話します。","My friend speaks with a person.",null,null,null],
+["私は学校に行き、友達と話します。","I go to school and speak with my friend.",null,null,null],
+["友達は学校に来て、本を読みます。","My friend comes to school and reads a book.",null,null,"て-form links two actions."],
+["あの人は何を話しますか。","What does that person talk about?",null,null,null],
+["私は何も分かりません。","I understand nothing.",null,null,"何も + negative = nothing"],
+["友達は学校に行きますか。","Does your friend go to school?",null,null,null],
+["これは大きい学校ですか。","Is this a big school?",null,null,null],
+["私は学校で友達に会います。","I meet my friend at school.",null,null,"会う = to meet"]]}
 ];
-const S={li:0,si:0,mode:"reading",speed:1,running:false,timer:null,l1:true,l2:true,autoEo:false,autoEn:false};
+const S={li:0,si:0,mode:"reading",speed:1,running:false,timer:null,l1:true,l2:true,autoJp:false,autoEn:false};
 const $=id=>document.getElementById(id);
-let voices=[],eoVoice=null;
-function loadVoices(){voices=speechSynthesis.getVoices?speechSynthesis.getVoices():[];eoVoice=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("eo"))||null;$("vstat").textContent=eoVoice?"Esperanto voice ✓":"Fallback voice";}
-if(window.speechSynthesis){speechSynthesis.onvoiceschanged=loadVoices;loadVoices();}
-function speak(t,s,onEnd){if(!speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="eo";if(eoVoice)u.voice=eoVoice;u.rate=s??S.speed;if(onEnd)u.onend=onEnd;speechSynthesis.speak(u);}
+let voices=[],jpVoice=null;
+function loadVoices(){
+  voices=speechSynthesis.getVoices?speechSynthesis.getVoices():[];
+  const sel=$("voiceSel");sel.innerHTML="";
+  const jp=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("ja"));
+  const others=voices.filter(v=>!(v.lang&&v.lang.toLowerCase().startsWith("ja")));
+  jp.forEach((v,i)=>{const o=document.createElement("option");o.value=v.name;o.textContent="🇯🇵 "+v.name+" ("+v.lang+")";sel.appendChild(o);});
+  others.slice(0,10).forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name+" ("+v.lang+")";sel.appendChild(o);});
+  const saved=localStorage.getItem("ij_voice");
+  if(saved&&voices.find(v=>v.name===saved))sel.value=saved;
+  else if(jp[0])sel.value=jp[0].name;
+  jpVoice=voices.find(v=>v.name===sel.value)||null;
+  if(!jp.length){const o=document.createElement("option");o.textContent="No Japanese voice found";sel.prepend(o);}
+}
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,300);}
+function speak(t,s,onEnd){
+  if(!speechSynthesis)return;
+  speechSynthesis.cancel();
+  const v=voices.find(x=>x.name===$("voiceSel").value)||jpVoice;
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang=(v&&v.lang)||"ja-JP";
+  if(v)u.voice=v;
+  u.rate=s??S.speed;u.pitch=1;
+  if(onEnd)u.onend=onEnd;
+  speechSynthesis.speak(u);
+}
 const cur=()=>LESSONS[S.li].sentences[S.si];
-function renderList(){$("list").innerHTML="";LESSONS.forEach((L,i)=>{const d=document.createElement("div");d.className="lesson"+(i===S.li?" active":"");d.innerHTML=`<span>${L.title}</span><small>${L.sentences.length} sentences</small><div class="words">${L.newWords.join(" · ")}</div>`;d.onclick=()=>{S.li=i;S.si=0;S.l1=!S.autoEo;S.l2=!S.autoEn;render();};$("list").appendChild(d);});}
+function renderList(){$("list").innerHTML="";LESSONS.forEach((L,i)=>{const d=document.createElement("div");d.className="lesson"+(i===S.li?" active":"");d.innerHTML=`<span>${L.title}</span><small>${L.sentences.length} sentences</small><div class="words">${L.newWords.join(" · ")}</div>`;d.onclick=()=>{S.li=i;S.si=0;S.l1=!S.autoJp;S.l2=!S.autoEn;render();};$("list").appendChild(d);});}
 function render(){const L=LESSONS[S.li];const[eo,en,nw,gloss,note]=cur();
 $("pill").textContent=L.title;$("lab").textContent=`${L.title} · ${S.si+1} / ${L.sentences.length}`;
 let html=eo;
 if(nw){
   const safe=nw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-  const re=new RegExp("(^|\\s)("+safe+"\\w*)","i");
-  html=eo.replace(re,(m,pre,w)=>pre+'<span class="new">'+w+'</span>');
+  const re=new RegExp("("+safe+")");
+  html=eo.replace(re,'<span class="new">$1</span>');
 }
 $("line1").innerHTML=html;
 $("line2").textContent=en;
@@ -250,12 +265,12 @@ $("wordBox").classList.toggle("hide",!hasWord);
 if(hasWord){$("wordTxt").textContent=nw;$("wordEng").textContent=gloss||"";}
 $("noteBox").classList.toggle("hide",!note);
 if(note)$("noteTxt").textContent=note;
-$("autoEo").classList.toggle("on",S.autoEo);
+$("autoJp").classList.toggle("on",S.autoJp);
 $("autoEn").classList.toggle("on",S.autoEn);
 const total=LESSONS.reduce((n,l)=>n+l.sentences.length,0);let done=0;for(let i=0;i<S.li;i++)done+=LESSONS[i].sentences.length;done+=S.si;
 $("fill").style.width=(done/total*100)+"%";
 document.querySelectorAll(".speed button").forEach(b=>b.classList.toggle("on",parseFloat(b.dataset.s)===S.speed));}
-function applyAuto(){S.l1=!S.autoEo;S.l2=!S.autoEn;}
+function applyAuto(){S.l1=!S.autoJp;S.l2=!S.autoEn;}
 function next(){const L=LESSONS[S.li];if(S.si<L.sentences.length-1)S.si++;else if(S.li<LESSONS.length-1){S.li++;S.si=0;}else return;applyAuto();render();if(S.mode==="listening"){S.l1=false;render();setTimeout(()=>speak(cur()[0]),250);}}
 function prev(){if(S.si>0)S.si--;else if(S.li>0){S.li--;S.si=LESSONS[S.li].sentences.length-1;}applyAuto();render();}
 function stopLoop(){S.running=false;clearTimeout(S.timer);speechSynthesis&&speechSynthesis.cancel();$("loop").style.display="";$("stop").style.display="none";}
@@ -263,9 +278,11 @@ function startLoop(){stopLoop();S.running=true;$("loop").style.display="none";$(
 const reps=Math.max(1,parseInt($("rc").value)||3),delay=Math.max(0,parseFloat($("rd").value)||1.2);let c=0;
 (function step(){if(!S.running)return;speak(cur()[0],S.speed,()=>{c++;if(c>=reps){c=0;S.timer=setTimeout(()=>{if(!S.running)return;const L=LESSONS[S.li];S.si=(S.si+1)%L.sentences.length;applyAuto();render();step();},delay*1000);}else S.timer=setTimeout(step,delay*1000);});})();}
 $("play").onclick=e=>{e.stopPropagation();speak(cur()[0]);};
+$("testVoice").onclick=e=>{e.stopPropagation();speak("こんにちは。これは本です。");};
+$("voiceSel").onchange=()=>{localStorage.setItem("ij_voice",$("voiceSel").value);jpVoice=voices.find(v=>v.name===$("voiceSel").value)||null;speak("こんにちは。");};
 $("line1").onclick=e=>{e.stopPropagation();S.l1=!S.l1;render();};
 $("line2").onclick=e=>{e.stopPropagation();S.l2=!S.l2;render();};
-$("autoEo").onclick=()=>{S.autoEo=!S.autoEo;if(S.autoEo)S.l1=false;render();};
+$("autoJp").onclick=()=>{S.autoJp=!S.autoJp;if(S.autoJp)S.l1=false;render();};
 $("autoEn").onclick=()=>{S.autoEn=!S.autoEn;if(S.autoEn)S.l2=false;render();};
 $("next").onclick=next;$("prev").onclick=prev;
 $("edgeL").onclick=prev;$("edgeR").onclick=next;
@@ -273,7 +290,7 @@ $("loop").onclick=startLoop;$("stop").onclick=stopLoop;
 $("stats").onclick=()=>alert(`Lesson ${S.li+1}/${LESSONS.length} · Sentence ${S.si+1}/${LESSONS[S.li].sentences.length}\nMode: ${S.mode}`);
 document.querySelectorAll(".speed button").forEach(b=>b.onclick=()=>{S.speed=parseFloat(b.dataset.s);render();});
 document.querySelectorAll("[data-mode]").forEach(el=>el.onclick=()=>{S.mode=el.dataset.mode;applyAuto();document.querySelectorAll("[data-mode]").forEach(x=>x.classList.remove("active"));el.classList.add("active");render();if(S.mode==="listening"){S.l1=false;render();speak(cur()[0]);}if(S.mode==="repetition")startLoop();});
-document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.code==="Space"){e.preventDefault();speak(cur()[0]);}if(e.key.toLowerCase()==="r"){S.l1=!S.l1;render();}if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")prev();});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;if(e.code==="Space"){e.preventDefault();speak(cur()[0]);}if(e.key.toLowerCase()==="r"){S.l1=!S.l1;render();}if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")prev();});
 if(innerWidth<=820){$("menu").style.display="";$("menu").onclick=()=>$("side").classList.toggle("open");}
 renderList();render();
 </script>

@@ -5,35 +5,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Immersive Japanese</title>
 <style>
-:root{--bg:#f7f7f5;--panel:#fff;--ink:#1d1d1f;--muted:#8a8a8e;--line:#e3e3e6;--accent:#2a7d5f;--soft:#e6f2ec}
+:root{--bg:#f6f6f4;--panel:#fff;--ink:#1d1d1f;--muted:#8a8a8e;--line:#e3e3e6;--accent:#2a7d5f;--soft:#e6f2ec}
 *{box-sizing:border-box}
 body{margin:0;height:100vh;background:var(--bg);color:var(--ink);font-family:-apple-system,Segoe UI,Roboto,"Noto Sans JP",sans-serif;display:flex;flex-direction:column;overflow:hidden}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto;position:relative;z-index:10}
-header h1{font-size:16px;margin:0}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto;z-index:10}
+header h1{font-size:15px;margin:0;font-weight:600}
 header .sp{flex:1}
-.pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-weight:600}
-.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
 .btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}
-main{flex:1;display:flex;min-height:0;position:relative;overflow:hidden}
-aside{width:280px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:10px;flex:0 0 auto}
-.st{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 4px 6px}
+.pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-weight:600}
+main{flex:1;display:flex;min-height:0;overflow:hidden}
+aside{width:260px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:10px;flex:0 0 auto}
+.st{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:10px 4px 6px}
 .lesson{padding:8px 10px;border-radius:8px;font-size:14px;cursor:pointer}
 .lesson:hover{background:#f0f0f2}
 .lesson.active{background:var(--soft);color:var(--accent);font-weight:600}
-.lesson small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:3px}
-.words{font-size:11px;color:var(--accent);margin-top:3px}
-.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:18px;overflow:auto;position:relative}
-.view{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 22px;text-align:left}
-.lab{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;text-align:left}
+.lesson small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}
+.words{font-size:11px;color:var(--accent);margin-top:2px}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px;overflow:auto}
+.prog{width:min(700px,100%);height:4px;background:var(--line);border-radius:999px;overflow:hidden;flex:0 0 auto}
+.prog div{height:100%;background:var(--accent);width:0}
+.view{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.lab{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
 .pair{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.line1{font-size:26px;font-weight:600;line-height:1.4;height:64px;display:flex;align-items:center;justify-content:flex-start;cursor:pointer;user-select:none;padding:0 14px;background:var(--panel);overflow:hidden;text-align:left}
+.line1{font-size:26px;font-weight:600;height:64px;display:flex;align-items:center;padding:0 14px;cursor:pointer;user-select:none;background:var(--panel);overflow:hidden}
 .line1:hover{background:#f6f6f8}
 .line1 .new{color:var(--accent);font-weight:700}
 .sep{height:1px;background:var(--line)}
-.line2{font-size:24px;font-weight:400;color:#444;height:56px;display:flex;align-items:center;justify-content:flex-start;cursor:pointer;user-select:none;padding:0 14px;background:#fbfbfc;overflow:hidden;text-align:left}
+.line2{font-size:22px;color:#444;height:54px;display:flex;align-items:center;padding:0 14px;cursor:pointer;user-select:none;background:#fbfbfc;overflow:hidden}
 .line2:hover{background:#f0f0f2}
 .off{opacity:0}
-.box{margin-top:14px;background:#f6f6f8;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:#555;text-align:left}
+.box{margin-top:12px;background:#f6f6f8;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:#555}
 .box.hide{display:none}
 .bubble{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;border-radius:999px;padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
 .wordrow{display:flex;align-items:center;gap:12px}
@@ -41,26 +43,36 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 .vline{width:1px;height:20px;background:var(--line)}
 .wtrans{color:#555;font-size:15px}
 .note-t{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
-.prog{width:min(700px,100%);height:4px;background:var(--line);border-radius:999px;overflow:hidden;flex:0 0 auto}
-.prog div{height:100%;background:var(--accent);width:0}
+rt{font-size:.55em;color:var(--muted);font-weight:400}
 
-/* Fixed bottom control panel */
-.bottom{flex:0 0 auto;background:var(--panel);border-top:1px solid var(--line);position:sticky;bottom:0;z-index:6;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
-.brow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.brow button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:inherit;font-size:13px;cursor:pointer}
-.brow button.on{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}
-.brow select{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);max-width:180px}
-.brow input{width:54px}
-.navbar{display:flex;align-items:center;justify-content:center;gap:10px}
-.navbar .btn{min-width:110px}
+/* Bottom pad — fixed, uniform */
+.pad{flex:0 0 auto;background:var(--panel);border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:8px;z-index:6}
+.padrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.padrow .btn{flex:0 0 auto;min-width:76px}
+.padrow select{font:inherit;font-size:13px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);max-width:150px}
+.padrow .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.padrow .seg button{border:none;background:var(--panel);padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;border-right:1px solid var(--line)}
+.padrow .seg button:last-child{border-right:none}
+.padrow .seg button.on{background:var(--soft);color:var(--accent);font-weight:600}
+.padrow .lbl{font-size:12px;color:var(--muted)}
 
-/* Edge zones start BELOW the header and stop ABOVE the bottom panel */
-.edge{position:fixed;top:52px;bottom:170px;width:14vw;max-width:90px;z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+/* Settings sheet */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.open{display:flex}
+.sheet .card{background:var(--panel);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:18px;display:flex;flex-direction:column;gap:14px}
+.sheet h2{margin:0;font-size:15px}
+.sheet .row{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:14px;color:#444}
+.sheet .row button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:inherit;font-size:13px;cursor:pointer}
+.sheet .row button.on{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+.sheet input{width:56px;font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line)}
+
+/* Edge zones */
+.edge{position:fixed;top:52px;bottom:150px;width:13vw;max-width:80px;z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .edgeL{left:0}.edgeR{right:0}
 .edge:active{background:rgba(42,125,95,.10)}
-.edge::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:6px;height:64px;background:var(--line);border-radius:3px;opacity:.6}
+.edge::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:5px;height:56px;background:var(--line);border-radius:3px;opacity:.5}
 .edgeL::after{left:8px}.edgeR::after{right:8px}
-@media(max-width:820px){aside{display:none}aside.open{display:block;position:absolute;z-index:9;top:48px;bottom:0;left:0;width:80%;box-shadow:2px 0 12px rgba(0,0,0,.12)}.line1{font-size:22px}.line2{font-size:20px}}
+@media(max-width:820px){aside{display:none}aside.open{display:block;position:absolute;z-index:9;top:48px;bottom:0;left:0;width:80%;box-shadow:2px 0 12px rgba(0,0,0,.12)}.line1{font-size:22px}.line2{font-size:19px}}
 </style>
 </head>
 <body>
@@ -69,6 +81,7 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 <h1>Immersive Japanese</h1>
 <span class="pill" id="pill">Lesson 1</span>
 <div class="sp"></div>
+<button class="btn" id="gear">⚙</button>
 <button class="btn" id="stats">Stats</button>
 </header>
 <main>
@@ -91,45 +104,48 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 </div>
 <div class="box hide" id="wordBox">
 <span class="bubble">New word</span>
-<div class="wordrow">
-<span class="weo" id="wordTxt"></span>
-<span class="vline"></span>
-<span class="wtrans" id="wordEng"></span>
-</div>
+<div class="wordrow"><span class="weo" id="wordTxt"></span><span class="vline"></span><span class="wtrans" id="wordEng"></span></div>
 </div>
 <div class="box hide" id="noteBox"><div class="note-t">Notes</div><div id="noteTxt"></div></div>
 </div>
 </section>
 </main>
 
-<div class="edge edgeL" id="edgeL" title="Prev"></div>
-<div class="edge edgeR" id="edgeR" title="Next"></div>
+<div class="edge edgeL" id="edgeL"></div>
+<div class="edge edgeR" id="edgeR"></div>
 
-<div class="bottom">
-  <div class="brow">
-    <span>Voice:</span><select id="voiceSel"></select>
-    <button class="btn" id="testVoice">Test</button>
-    <button id="autoPlay">Autoplay</button>
-  </div>
-  <div class="brow">
-    <span>Auto-hide:</span>
-    <button id="autoJp">Japanese</button>
-    <button id="autoEn">English</button>
-    <button id="play">▶ Play</button>
-    <span>Speed:</span>
-    <button data-s="0.7">Slow</button>
-    <button data-s="1" class="on">Normal</button>
-    <button data-s="1.15">Fast</button>
-  </div>
-  <div class="brow">
-    <label>Repeats <input type="number" id="rc" value="3" min="1" max="20"></label>
-    <label>Delay <input type="number" id="rd" value="1.2" step="0.2" min="0" max="10">s</label>
-    <button id="loop">Loop</button>
-    <button id="stop" style="display:none">Stop</button>
-  </div>
-  <div class="navbar">
+<div class="pad">
+  <div class="padrow">
     <button class="btn" id="prev">← Prev</button>
+    <button class="btn p" id="play">▶ Play</button>
     <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="padrow">
+    <span class="lbl">Voice</span>
+    <select id="voiceSel"></select>
+    <button class="btn" id="testVoice">Test</button>
+  </div>
+  <div class="padrow">
+    <span class="lbl">Speed</span>
+    <div class="seg">
+      <button data-s="0.7">Slow</button>
+      <button data-s="1" class="on">Normal</button>
+      <button data-s="1.15">Fast</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="card">
+    <h2>Settings</h2>
+    <div class="row"><span>Autoplay on new card</span><button id="autoPlay">Off</button></div>
+    <div class="row"><span>Auto-hide Japanese</span><button id="autoJp">Off</button></div>
+    <div class="row"><span>Auto-hide English</span><button id="autoEn">Off</button></div>
+    <div class="row"><span>Furigana</span><button id="furigana">Off</button></div>
+    <div class="row"><span>Repeats</span><input type="number" id="rc" value="3" min="1" max="20"></div>
+    <div class="row"><span>Delay (s)</span><input type="number" id="rd" value="1.2" step="0.2" min="0" max="10"></div>
+    <div class="row"><span>Loop mode</span><span><button id="loop">Start</button> <button id="stop" style="display:none">Stop</button></span></div>
+    <button class="btn p" id="closeSheet">Close</button>
   </div>
 </div>
 
@@ -137,8 +153,8 @@ aside{width:280px;background:var(--panel);border-right:1px solid var(--line);ove
 /* tuple: [japanese, english, newWord|null, gloss|null, note|null] */
 const LESSONS=[
 {title:"Lesson 1",newWords:["これ","それ","です","本","水"],sentences:[
-["これ","this (thing near me)","これ","this (near me)",null],
-["それ","that (thing near you)","それ","that (near you)",null],
+["これ","this (near me)","これ","this (near me)",null],
+["それ","that (near you)","それ","that (near you)",null],
 ["これです。","It is this.",null,null,"です = polite copula (is/am/are)."],
 ["それは本です。","That is a book.","本","book",null],
 ["これは水です。","This is water.","水","water",null],
@@ -197,7 +213,7 @@ const LESSONS=[
 ["友達は分かりますか。","Does your friend understand?",null,null,null],
 ["はい、分かります。","Yes, I understand.",null,null,null],
 ["いいえ、分かりません。","No, I do not understand.",null,null,"分かりません = negative of 分かります."],
-["私は本を読みます。","I read a book.",null,null,"読む = to read (new verb form)"],
+["私は本を読みます。","I read a book.",null,null,"読む = to read"],
 ["友達は水を飲みます。","My friend drinks water.",null,null,"飲む = to drink"],
 ["私は学校に行きます。","I go to school.","行く","to go","学校 = school"],
 ["友達は学校に来ます。","My friend comes to school.","来る","to come",null],
@@ -215,7 +231,9 @@ const LESSONS=[
 ["これは大きい学校ですか。","Is this a big school?",null,null,null],
 ["私は学校で友達に会います。","I meet my friend at school.",null,null,"会う = to meet"]]}
 ];
-const S={li:0,si:0,mode:"reading",speed:1,running:false,timer:null,l1:true,l2:true,autoJp:false,autoEn:false,autoPlay:false};
+/* Furigana dictionary for kanji used in the 3 lessons. Key = word, value = reading. */
+const FURI={"本":"ほん","水":"みず","人":"ひと","友達":"ともだち","大きい":"おおきい","小さい":"ちいさい","見る":"みる","見ます":"みます","話す":"はなす","話します":"はなします","話":"はなし","聞く":"きく","聞きます":"ききます","分かる":"わかる","分かります":"わかります","分かりません":"わかりません","行く":"いく","行きます":"いきます","来る":"くる","来ます":"きます","学校":"がっこう","読む":"よむ","読みます":"よみます","飲む":"のむ","飲みます":"のみます","何":"なに","何も":"なにも","会う":"あう","会います":"あいます","私":"わたし","あの人":"あのひと","人":"ひと"};
+const S={li:0,si:0,mode:"reading",speed:1,running:false,timer:null,l1:true,l2:true,autoJp:false,autoEn:false,autoPlay:false,furi:false};
 const $=id=>document.getElementById(id);
 let voices=[],jpVoice=null;
 function loadVoices(){
@@ -223,13 +241,13 @@ function loadVoices(){
   const sel=$("voiceSel");sel.innerHTML="";
   const jp=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("ja"));
   const others=voices.filter(v=>!(v.lang&&v.lang.toLowerCase().startsWith("ja")));
-  jp.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent="🇯🇵 "+v.name+" ("+v.lang+")";sel.appendChild(o);});
-  others.slice(0,10).forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name+" ("+v.lang+")";sel.appendChild(o);});
+  jp.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent="🇯🇵 "+v.name;sel.appendChild(o);});
+  others.slice(0,8).forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name;sel.appendChild(o);});
   const saved=localStorage.getItem("ij_voice");
   if(saved&&voices.find(v=>v.name===saved))sel.value=saved;
   else if(jp[0])sel.value=jp[0].name;
   jpVoice=voices.find(v=>v.name===sel.value)||null;
-  if(!jp.length){const o=document.createElement("option");o.textContent="No Japanese voice found";sel.prepend(o);}
+  if(!jp.length){const o=document.createElement("option");o.textContent="No Japanese voice";sel.prepend(o);}
 }
 if(window.speechSynthesis){speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,300);}
 function speak(t,s,onEnd){
@@ -237,19 +255,28 @@ function speak(t,s,onEnd){
   speechSynthesis.cancel();
   const v=voices.find(x=>x.name===$("voiceSel").value)||jpVoice;
   const u=new SpeechSynthesisUtterance(t);
-  u.lang=(v&&v.lang)||"ja-JP";
-  if(v)u.voice=v;
-  u.rate=s??S.speed;u.pitch=1;
-  if(onEnd)u.onend=onEnd;
+  u.lang=(v&&v.lang)||"ja-JP";if(v)u.voice=v;
+  u.rate=s??S.speed;u.pitch=1;if(onEnd)u.onend=onEnd;
   speechSynthesis.speak(u);
 }
 const cur=()=>LESSONS[S.li].sentences[S.si];
 function renderList(){$("list").innerHTML="";LESSONS.forEach((L,i)=>{const d=document.createElement("div");d.className="lesson"+(i===S.li?" active":"");d.innerHTML=`<span>${L.title}</span><small>${L.sentences.length} sentences</small><div class="words">${L.newWords.join(" · ")}</div>`;d.onclick=()=>{S.li=i;S.si=0;S.l1=!S.autoJp;S.l2=!S.autoEn;render();if(S.autoPlay)setTimeout(()=>speak(cur()[0]),200);};$("list").appendChild(d);});}
+function furiHtml(text){
+  if(!S.furi)return text;
+  // Wrap known kanji words with <ruby> (longest match first)
+  const keys=Object.keys(FURI).sort((a,b)=>b.length-a.length);
+  let out=text;
+  keys.forEach(k=>{
+    const re=new RegExp(k,"g");
+    out=out.replace(re,`<ruby>${k}<rt>${FURI[k]}</rt></ruby>`);
+  });
+  return out;
+}
 function render(){const L=LESSONS[S.li];const[eo,en,nw,gloss,note]=cur();
 $("pill").textContent=L.title;$("lab").textContent=`${L.title} · ${S.si+1} / ${L.sentences.length}`;
 let html=eo;
 if(nw){const safe=nw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const re=new RegExp("("+safe+")");html=eo.replace(re,'<span class="new">$1</span>');}
-$("line1").innerHTML=html;
+$("line1").innerHTML=furiHtml(html);
 $("line2").textContent=en;
 $("line1").classList.toggle("off",!S.l1);
 $("line2").classList.toggle("off",!S.l2);
@@ -258,9 +285,10 @@ $("wordBox").classList.toggle("hide",!hasWord);
 if(hasWord){$("wordTxt").textContent=nw;$("wordEng").textContent=gloss||"";}
 $("noteBox").classList.toggle("hide",!note);
 if(note)$("noteTxt").textContent=note;
-$("autoJp").classList.toggle("on",S.autoJp);
-$("autoEn").classList.toggle("on",S.autoEn);
-$("autoPlay").classList.toggle("on",S.autoPlay);
+["autoJp","autoEn","autoPlay","furigana"].forEach(id=>{
+  const on=id==="autoJp"?S.autoJp:id==="autoEn"?S.autoEn:id==="autoPlay"?S.autoPlay:S.furi;
+  $(id).classList.toggle("on",on);$(id).textContent=on?"On":"Off";
+});
 const total=LESSONS.reduce((n,l)=>n+l.sentences.length,0);let done=0;for(let i=0;i<S.li;i++)done+=LESSONS[i].sentences.length;done+=S.si;
 $("fill").style.width=(done/total*100)+"%";
 document.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("on",parseFloat(b.dataset.s)===S.speed));}
@@ -268,25 +296,29 @@ function applyAuto(){S.l1=!S.autoJp;S.l2=!S.autoEn;}
 function afterNav(){render();if(S.autoPlay)setTimeout(()=>speak(cur()[0]),200);}
 function next(){const L=LESSONS[S.li];if(S.si<L.sentences.length-1)S.si++;else if(S.li<LESSONS.length-1){S.li++;S.si=0;}else return;applyAuto();afterNav();if(S.mode==="listening"){S.l1=false;render();setTimeout(()=>speak(cur()[0]),250);}}
 function prev(){if(S.si>0)S.si--;else if(S.li>0){S.li--;S.si=LESSONS[S.li].sentences.length-1;}applyAuto();afterNav();}
-function stopLoop(){S.running=false;clearTimeout(S.timer);speechSynthesis&&speechSynthesis.cancel();$("loop").style.display="";$("stop").style.display="none";}
-function startLoop(){stopLoop();S.running=true;$("loop").style.display="none";$("stop").style.display="";
+function stopLoop(){S.running=false;clearTimeout(S.timer);speechSynthesis&&speechSynthesis.cancel();$("loop").textContent="Start";$("stop").style.display="none";}
+function startLoop(){stopLoop();S.running=true;$("loop").textContent="Stop";$("stop").style.display="inline-block";
 const reps=Math.max(1,parseInt($("rc").value)||3),delay=Math.max(0,parseFloat($("rd").value)||1.2);let c=0;
 (function step(){if(!S.running)return;speak(cur()[0],S.speed,()=>{c++;if(c>=reps){c=0;S.timer=setTimeout(()=>{if(!S.running)return;const L=LESSONS[S.li];S.si=(S.si+1)%L.sentences.length;applyAuto();render();step();},delay*1000);}else S.timer=setTimeout(step,delay*1000);});})();}
-$("play").onclick=e=>{e.stopPropagation();speak(cur()[0]);};
-$("testVoice").onclick=e=>{e.stopPropagation();speak("こんにちは。これは本です。");};
+$("play").onclick=()=>speak(cur()[0]);
+$("testVoice").onclick=()=>speak("こんにちは。これは本です。");
 $("voiceSel").onchange=()=>{localStorage.setItem("ij_voice",$("voiceSel").value);jpVoice=voices.find(v=>v.name===$("voiceSel").value)||null;speak("こんにちは。");};
-$("line1").onclick=e=>{e.stopPropagation();S.l1=!S.l1;render();};
-$("line2").onclick=e=>{e.stopPropagation();S.l2=!S.l2;render();};
+$("line1").onclick=()=>{S.l1=!S.l1;render();};
+$("line2").onclick=()=>{S.l2=!S.l2;render();};
 $("autoJp").onclick=()=>{S.autoJp=!S.autoJp;S.l1=!S.autoJp;render();};
 $("autoEn").onclick=()=>{S.autoEn=!S.autoEn;S.l2=!S.autoEn;render();};
 $("autoPlay").onclick=()=>{S.autoPlay=!S.autoPlay;render();};
+$("furigana").onclick=()=>{S.furi=!S.furi;render();};
 $("next").onclick=next;$("prev").onclick=prev;
 $("edgeL").onclick=prev;$("edgeR").onclick=next;
 $("loop").onclick=startLoop;$("stop").onclick=stopLoop;
-$("stats").onclick=()=>alert(`Lesson ${S.li+1}/${LESSONS.length} · Sentence ${S.si+1}/${LESSONS[S.li].sentences.length}\nMode: ${S.mode}`);
+$("gear").onclick=()=>$("sheet").classList.add("open");
+$("closeSheet").onclick=()=>$("sheet").classList.remove("open");
+$("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").classList.remove("open");};
+$("stats").onclick=()=>alert(`Lesson ${S.li+1}/${LESSONS.length} · ${S.si+1}/${LESSONS[S.li].sentences.length}`);
 document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S.speed=parseFloat(b.dataset.s);render();});
 document.querySelectorAll("[data-mode]").forEach(el=>el.onclick=()=>{S.mode=el.dataset.mode;applyAuto();document.querySelectorAll("[data-mode]").forEach(x=>x.classList.remove("active"));el.classList.add("active");render();if(S.mode==="listening"){S.l1=false;render();speak(cur()[0]);}if(S.mode==="repetition")startLoop();});
-document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;if(e.code==="Space"){e.preventDefault();speak(cur()[0]);}if(e.key.toLowerCase()==="r"){S.l1=!S.l1;render();}if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")prev();});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;if(e.code==="Space"){e.preventDefault();speak(cur()[0]);}if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")prev();});
 if(innerWidth<=820){$("menu").style.display="";$("menu").onclick=()=>$("side").classList.toggle("open");}
 renderList();render();
 </script>

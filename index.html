@@ -38,23 +38,29 @@ aside{width:260px;background:var(--panel);border-right:1px solid var(--line);ove
 .box{margin-top:12px;background:#f6f6f8;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:#555}
 .box.hide{display:none}
 .bubble{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;border-radius:999px;padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
-.wordrow{display:flex;align-items:center;gap:12px}
+.wordrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .weo{color:var(--ink);font-weight:700;font-size:18px}
+.kana{color:var(--muted);font-size:14px}
 .vline{width:1px;height:20px;background:var(--line)}
 .wtrans{color:#555;font-size:15px}
 .note-t{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
 rt{font-size:.55em;color:var(--muted);font-weight:400}
 
-/* Bottom pad — fixed, uniform */
+/* Bottom pad */
 .pad{flex:0 0 auto;background:var(--panel);border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:8px;z-index:6}
 .padrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
-.padrow .btn{flex:0 0 auto;min-width:76px}
+.padrow .btn{flex:0 0 auto}
 .padrow select{font:inherit;font-size:13px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);max-width:150px}
 .padrow .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .padrow .seg button{border:none;background:var(--panel);padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;border-right:1px solid var(--line)}
 .padrow .seg button:last-child{border-right:none}
 .padrow .seg button.on{background:var(--soft);color:var(--accent);font-weight:600}
 .padrow .lbl{font-size:12px;color:var(--muted)}
+.playrow{display:flex;gap:8px;align-items:stretch;justify-content:center;width:100%}
+.playrow .arrow{flex:0 0 48px;font-size:20px;padding:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.playrow .single{flex:1;max-width:260px;background:var(--accent);color:#fff;border:none;border-radius:10px;font:inherit;font-size:15px;font-weight:600;padding:12px;cursor:pointer}
+.loopbar{width:100%;background:var(--soft);color:var(--accent);border:1px solid var(--accent);border-radius:10px;font:inherit;font-size:14px;font-weight:600;padding:10px;cursor:pointer}
+.loopbar.on{background:var(--accent);color:#fff}
 
 /* Settings sheet */
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center;z-index:20}
@@ -67,7 +73,7 @@ rt{font-size:.55em;color:var(--muted);font-weight:400}
 .sheet input{width:56px;font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line)}
 
 /* Edge zones */
-.edge{position:fixed;top:52px;bottom:150px;width:13vw;max-width:80px;z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.edge{position:fixed;top:52px;bottom:210px;width:13vw;max-width:80px;z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .edgeL{left:0}.edgeR{right:0}
 .edge:active{background:rgba(42,125,95,.10)}
 .edge::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:5px;height:56px;background:var(--line);border-radius:3px;opacity:.5}
@@ -104,7 +110,12 @@ rt{font-size:.55em;color:var(--muted);font-weight:400}
 </div>
 <div class="box hide" id="wordBox">
 <span class="bubble">New word</span>
-<div class="wordrow"><span class="weo" id="wordTxt"></span><span class="vline"></span><span class="wtrans" id="wordEng"></span></div>
+<div class="wordrow">
+<span class="weo" id="wordTxt"></span>
+<span class="kana" id="wordKana"></span>
+<span class="vline"></span>
+<span class="wtrans" id="wordEng"></span>
+</div>
 </div>
 <div class="box hide" id="noteBox"><div class="note-t">Notes</div><div id="noteTxt"></div></div>
 </div>
@@ -115,11 +126,12 @@ rt{font-size:.55em;color:var(--muted);font-weight:400}
 <div class="edge edgeR" id="edgeR"></div>
 
 <div class="pad">
-  <div class="padrow">
-    <button class="btn" id="prev">← Prev</button>
-    <button class="btn p" id="play">▶ Play</button>
-    <button class="btn" id="next">Next →</button>
+  <div class="playrow">
+    <button class="arrow" id="prev">←</button>
+    <button class="single" id="play">▶ Play</button>
+    <button class="arrow" id="next">→</button>
   </div>
+  <button class="loopbar" id="loopBar">🔁 Loop Mode: Off</button>
   <div class="padrow">
     <span class="lbl">Voice</span>
     <select id="voiceSel"></select>
@@ -144,7 +156,6 @@ rt{font-size:.55em;color:var(--muted);font-weight:400}
     <div class="row"><span>Furigana</span><button id="furigana">Off</button></div>
     <div class="row"><span>Repeats</span><input type="number" id="rc" value="3" min="1" max="20"></div>
     <div class="row"><span>Delay (s)</span><input type="number" id="rd" value="1.2" step="0.2" min="0" max="10"></div>
-    <div class="row"><span>Loop mode</span><span><button id="loop">Start</button> <button id="stop" style="display:none">Stop</button></span></div>
     <button class="btn p" id="closeSheet">Close</button>
   </div>
 </div>
@@ -231,8 +242,7 @@ const LESSONS=[
 ["これは大きい学校ですか。","Is this a big school?",null,null,null],
 ["私は学校で友達に会います。","I meet my friend at school.",null,null,"会う = to meet"]]}
 ];
-/* Furigana dictionary for kanji used in the 3 lessons. Key = word, value = reading. */
-const FURI={"本":"ほん","水":"みず","人":"ひと","友達":"ともだち","大きい":"おおきい","小さい":"ちいさい","見る":"みる","見ます":"みます","話す":"はなす","話します":"はなします","話":"はなし","聞く":"きく","聞きます":"ききます","分かる":"わかる","分かります":"わかります","分かりません":"わかりません","行く":"いく","行きます":"いきます","来る":"くる","来ます":"きます","学校":"がっこう","読む":"よむ","読みます":"よみます","飲む":"のむ","飲みます":"のみます","何":"なに","何も":"なにも","会う":"あう","会います":"あいます","私":"わたし","あの人":"あのひと","人":"ひと"};
+const FURI={"本":"ほん","水":"みず","人":"ひと","友達":"ともだち","大きい":"おおきい","小さい":"ちいさい","見る":"みる","見ます":"みます","話す":"はなす","話します":"はなします","話":"はなし","聞く":"きく","聞きます":"ききます","分かる":"わかる","分かります":"わかります","分かりません":"わかりません","行く":"いく","行きます":"いきます","来る":"くる","来ます":"きます","学校":"がっこう","読む":"よむ","読みます":"よみます","飲む":"のむ","飲みます":"のみます","何":"なに","何も":"なにも","会う":"あう","会います":"あいます","私":"わたし","あの人":"あのひと"};
 const S={li:0,si:0,mode:"reading",speed:1,running:false,timer:null,l1:true,l2:true,autoJp:false,autoEn:false,autoPlay:false,furi:false};
 const $=id=>document.getElementById(id);
 let voices=[],jpVoice=null;
@@ -260,46 +270,48 @@ function speak(t,s,onEnd){
   speechSynthesis.speak(u);
 }
 const cur=()=>LESSONS[S.li].sentences[S.si];
-function renderList(){$("list").innerHTML="";LESSONS.forEach((L,i)=>{const d=document.createElement("div");d.className="lesson"+(i===S.li?" active":"");d.innerHTML=`<span>${L.title}</span><small>${L.sentences.length} sentences</small><div class="words">${L.newWords.join(" · ")}</div>`;d.onclick=()=>{S.li=i;S.si=0;S.l1=!S.autoJp;S.l2=!S.autoEn;render();if(S.autoPlay)setTimeout(()=>speak(cur()[0]),200);};$("list").appendChild(d);});}
+function renderList(){$("list").innerHTML="";LESSONS.forEach((L,i)=>{const d=document.createElement("div");d.className="lesson"+(i===S.li?" active":"");d.innerHTML=`<span>${L.title}</span><small>${L.sentences.length} sentences</small><div class="words">${L.newWords.join(" · ")}</div>`;d.onclick=()=>{S.li=i;S.si=0;S.l1=!S.autoJp;S.l2=!S.autoEn;renderList();render();if(S.autoPlay)setTimeout(()=>speak(cur()[0]),200);};$("list").appendChild(d);});}
 function furiHtml(text){
   if(!S.furi)return text;
-  // Wrap known kanji words with <ruby> (longest match first)
   const keys=Object.keys(FURI).sort((a,b)=>b.length-a.length);
   let out=text;
-  keys.forEach(k=>{
-    const re=new RegExp(k,"g");
-    out=out.replace(re,`<ruby>${k}<rt>${FURI[k]}</rt></ruby>`);
-  });
+  keys.forEach(k=>{const re=new RegExp(k,"g");out=out.replace(re,`<ruby>${k}<rt>${FURI[k]}</rt></ruby>`);});
   return out;
 }
-function render(){const L=LESSONS[S.li];const[eo,en,nw,gloss,note]=cur();
-$("pill").textContent=L.title;$("lab").textContent=`${L.title} · ${S.si+1} / ${L.sentences.length}`;
-let html=eo;
-if(nw){const safe=nw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const re=new RegExp("("+safe+")");html=eo.replace(re,'<span class="new">$1</span>');}
-$("line1").innerHTML=furiHtml(html);
-$("line2").textContent=en;
-$("line1").classList.toggle("off",!S.l1);
-$("line2").classList.toggle("off",!S.l2);
-const hasWord=!!nw;
-$("wordBox").classList.toggle("hide",!hasWord);
-if(hasWord){$("wordTxt").textContent=nw;$("wordEng").textContent=gloss||"";}
-$("noteBox").classList.toggle("hide",!note);
-if(note)$("noteTxt").textContent=note;
-["autoJp","autoEn","autoPlay","furigana"].forEach(id=>{
-  const on=id==="autoJp"?S.autoJp:id==="autoEn"?S.autoEn:id==="autoPlay"?S.autoPlay:S.furi;
-  $(id).classList.toggle("on",on);$(id).textContent=on?"On":"Off";
-});
-const total=LESSONS.reduce((n,l)=>n+l.sentences.length,0);let done=0;for(let i=0;i<S.li;i++)done+=LESSONS[i].sentences.length;done+=S.si;
-$("fill").style.width=(done/total*100)+"%";
-document.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("on",parseFloat(b.dataset.s)===S.speed));}
+function render(){
+  const L=LESSONS[S.li];const[eo,en,nw,gloss,note]=cur();
+  $("pill").textContent=L.title;$("lab").textContent=`${L.title} · ${S.si+1} / ${L.sentences.length}`;
+  let html=eo;
+  if(nw){const safe=nw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const re=new RegExp("("+safe+")");html=eo.replace(re,'<span class="new">$1</span>');}
+  $("line1").innerHTML=furiHtml(html);
+  $("line2").textContent=en;
+  $("line1").classList.toggle("off",!S.l1);
+  $("line2").classList.toggle("off",!S.l2);
+  const hasWord=!!nw;
+  $("wordBox").classList.toggle("hide",!hasWord);
+  if(hasWord){$("wordTxt").textContent=nw;$("wordKana").textContent=FURI[nw]||"";$("wordEng").textContent=gloss||"";}
+  $("noteBox").classList.toggle("hide",!note);
+  if(note)$("noteTxt").textContent=note;
+  ["autoJp","autoEn","autoPlay","furigana"].forEach(id=>{
+    const on=id==="autoJp"?S.autoJp:id==="autoEn"?S.autoEn:id==="autoPlay"?S.autoPlay:S.furi;
+    $(id).classList.toggle("on",on);$(id).textContent=on?"On":"Off";
+  });
+  // progress = current lesson only
+  $("fill").style.width=((S.si+1)/L.sentences.length*100)+"%";
+  $("loopBar").classList.toggle("on",S.running);
+  $("loopBar").textContent="🔁 Loop Mode: "+(S.running?"On":"Off");
+  document.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("on",parseFloat(b.dataset.s)===S.speed));
+}
 function applyAuto(){S.l1=!S.autoJp;S.l2=!S.autoEn;}
 function afterNav(){render();if(S.autoPlay)setTimeout(()=>speak(cur()[0]),200);}
-function next(){const L=LESSONS[S.li];if(S.si<L.sentences.length-1)S.si++;else if(S.li<LESSONS.length-1){S.li++;S.si=0;}else return;applyAuto();afterNav();if(S.mode==="listening"){S.l1=false;render();setTimeout(()=>speak(cur()[0]),250);}}
-function prev(){if(S.si>0)S.si--;else if(S.li>0){S.li--;S.si=LESSONS[S.li].sentences.length-1;}applyAuto();afterNav();}
-function stopLoop(){S.running=false;clearTimeout(S.timer);speechSynthesis&&speechSynthesis.cancel();$("loop").textContent="Start";$("stop").style.display="none";}
-function startLoop(){stopLoop();S.running=true;$("loop").textContent="Stop";$("stop").style.display="inline-block";
-const reps=Math.max(1,parseInt($("rc").value)||3),delay=Math.max(0,parseFloat($("rd").value)||1.2);let c=0;
-(function step(){if(!S.running)return;speak(cur()[0],S.speed,()=>{c++;if(c>=reps){c=0;S.timer=setTimeout(()=>{if(!S.running)return;const L=LESSONS[S.li];S.si=(S.si+1)%L.sentences.length;applyAuto();render();step();},delay*1000);}else S.timer=setTimeout(step,delay*1000);});})();}
+function next(){const L=LESSONS[S.li];if(S.si<L.sentences.length-1)S.si++;else if(S.li<LESSONS.length-1){S.li++;S.si=0;}else return;applyAuto();renderList();afterNav();}
+function prev(){if(S.si>0)S.si--;else if(S.li>0){S.li--;S.si=LESSONS[S.li].sentences.length-1;}applyAuto();renderList();afterNav();}
+function stopLoop(){S.running=false;clearTimeout(S.timer);speechSynthesis&&speechSynthesis.cancel();render();}
+function startLoop(){
+  stopLoop();S.running=true;render();
+  const reps=Math.max(1,parseInt($("rc").value)||3),delay=Math.max(0,parseFloat($("rd").value)||1.2);let c=0;
+  (function step(){if(!S.running)return;speak(cur()[0],S.speed,()=>{c++;if(c>=reps){c=0;S.timer=setTimeout(()=>{if(!S.running)return;const L=LESSONS[S.li];S.si=(S.si+1)%L.sentences.length;applyAuto();render();step();},delay*1000);}else S.timer=setTimeout(step,delay*1000);});})();
+}
 $("play").onclick=()=>speak(cur()[0]);
 $("testVoice").onclick=()=>speak("こんにちは。これは本です。");
 $("voiceSel").onchange=()=>{localStorage.setItem("ij_voice",$("voiceSel").value);jpVoice=voices.find(v=>v.name===$("voiceSel").value)||null;speak("こんにちは。");};
@@ -311,7 +323,7 @@ $("autoPlay").onclick=()=>{S.autoPlay=!S.autoPlay;render();};
 $("furigana").onclick=()=>{S.furi=!S.furi;render();};
 $("next").onclick=next;$("prev").onclick=prev;
 $("edgeL").onclick=prev;$("edgeR").onclick=next;
-$("loop").onclick=startLoop;$("stop").onclick=stopLoop;
+$("loopBar").onclick=()=>{S.running?stopLoop():startLoop();};
 $("gear").onclick=()=>$("sheet").classList.add("open");
 $("closeSheet").onclick=()=>$("sheet").classList.remove("open");
 $("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").classList.remove("open");};
